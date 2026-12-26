@@ -213,11 +213,11 @@ main{padding-top:30px}
 #toast a{color:#fff;display:block}#toast textarea{display:block;width:80vw;max-width:420px;height:130px;margin-top:8px}
 .cta.dcl{background:#5865f2;color:#fff}
 @media(max-height:900px){#dockBody{max-height:62vh;overflow-y:auto}}
-.qwrap{display:flex;flex-direction:column}.qwrap>.tile{flex:1}#sheetList li{flex-wrap:wrap}#sheetList li>span{flex:1 1 calc(100% - 50px)}#sheetList li>button{order:-1;margin-left:auto;order:0}#sheetList li>.qrow{margin:0 auto 0 0}#sheetList .qrow b{color:var(--ink)}.qrow{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}.qrow[hidden]{display:none}#efFields[hidden],#sheet label[hidden]{display:none}
+.qwrap{display:flex;flex-direction:column}.qwrap>.tile{flex:1}#sheetList li{flex-wrap:wrap}#sheetList li>span{flex:1 1 calc(100% - 50px)}#sheetList li>button{order:-1;margin-left:auto;order:0}#sheetList li>.qrow{margin:0 auto 0 0}#sheetList .qrow b{color:var(--ink)}.qrow{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}.qrow[hidden]{display:none}#efFields[hidden],#gcFields[hidden],#ridFields[hidden],#keyFields[hidden],#sheet label[hidden]{display:none}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#efootball" data-page="efootball">eFootball</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></header>
+<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#giftcard" data-page="giftcard">Roblox Gift Card</a><a href="#robuxIdPass" data-page="robuxIdPass">Robux Via ID Pass</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#efootball" data-page="efootball">eFootball</a><a href="#minecraft" data-page="minecraft">Minecraft</a><a href="#gtaV" data-page="gtaV">GTA V</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></header>
 <main>
 <div class="view" id="page-home"><div class="hero"><p class="eyebrow">INFO INSIGHT</p><h1><span>BloxMart</span><span>BD</span></h1><p class="sub">Welcome to BloxMartBD: Robux, Blox Fruits and gamepasses in Bangladesh</p></div><section class="box"><h2>Why shop with us</h2><div class="grid"><div class="tile"><b>⚡ Instant Payout</b><small>Group transfer within 5 mins for eligible members. New members must be in the group for 14 days before Roblox allows a payout.</small></div><div class="tile"><b>💰 Flat Rate</b><small>1 Robux = <span class="rate">1</span> BDT</small></div><div class="tile"><b>🔒 Your Login Stays Yours</b><small>No password needed for Roblox orders</small></div><div class="tile"><b>💬 WhatsApp <span class="nowrap">8801794993422</span></b><small>Fast Bangladeshi Support</small></div></div><a class="cta join" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section><div class="quick"><a href="#robux">Robux Shop →</a><a href="#fruits">Blox Fruits Pre-Order →</a><a href="#tsb">The Strongest Battlegrounds →</a></div></div>
 <div class="view" id="page-robux" hidden><section class="box" id="robux"><h2>ROBLOX / ROBUX SHOP - Instant Group Payout</h2>
@@ -242,7 +242,11 @@ main{padding-top:30px}
 <div class="view" id="page-perms" hidden><section class="box pack"><div id="gpN-box"><h3>NEW SPIN &amp; BUNDLES</h3><div class="grid picks" id="gpN"></div></div><div id="gpG-box"><h3>GAMEPASS</h3><div class="grid picks" id="gpG"></div></div><div id="gpE-box"><h3>EXP BOOST</h3><div class="grid picks" id="gpE"></div></div><div id="gpP-box"><h3>PERMANENT FRUITS</h3><div class="grid picks" id="gpP"></div></div><p id="noGp" hidden>No item matches your search.</p><div class="bar"><h3>ORDER SUMMARY</h3><p id="gpSel" aria-live="polite"></p><p class="total" id="gpTotal" aria-live="polite"></p><label>Enter Your Roblox Username *<input id="gpUser" maxlength="20" autocomplete="off" required></label><a class="cta" id="gpGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="gpMsg" role="alert"></p></div></section></div>
 <div class="view" id="page-tsb" hidden><section class="box pack"><div class="center"><span class="badge">Global</span><p class="total" id="tsbTotal" aria-live="polite"></p></div><div id="tbG-box"><h3>GAMEPASS</h3><div class="grid picks" id="tbG"></div></div><div id="tbE-box"><h3>EMOTES</h3><div class="grid picks" id="tbE"></div></div><div id="tbC-box"><h3>COSMETICS</h3><div class="grid picks" id="tbC"></div></div><div id="tbS-box"><h3>SPIN</h3><div class="grid picks" id="tbS"></div></div><p id="noPass" hidden>No item matches your search.</p><div class="bar"><h3>DELIVERY DETAILS</h3><p id="sel" aria-live="polite"></p><label>Enter Your Roblox Username *<input id="tsbUser" maxlength="20" autocomplete="off" required></label><a class="cta" id="tsbGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="tsbMsg" role="alert"></p></div></section></div>
 <div class="view" id="page-rivals" hidden><div class="hero"><h1 class="page">Rivals</h1><p class="sub">Bundles, keys and skin cases</p></div><section class="box" id="rvB-box"><h2>BUNDLES</h2><div class="grid picks" id="rvB"></div></section><section class="box" id="rvK-box"><h2>KEYS</h2><div class="grid picks" id="rvK"></div></section><section class="box" id="rvS-box"><h2>SKIN CASE</h2><div class="grid picks" id="rvS"></div></section><p id="noRv" hidden>No item matches your search.</p><section class="box" hidden><h2>Order Summary</h2><p id="rvSel" aria-live="polite"></p><p class="total" id="rvTotal" aria-live="polite"></p><label>Enter Your Roblox Username (optional)<input id="rvUser" maxlength="20" autocomplete="off"></label><a class="cta bar-cta" id="rvGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="rvMsg" role="alert"></p></section></div>
+<div class="view" id="page-giftcard" hidden><section class="box pack"><h2>Roblox Gift Card</h2><p>Digital codes only, no physical card.</p><div class="grid picks" id="gcList"></div><p id="noGc" hidden>No item matches your search.</p></section></div>
 <div class="view" id="page-efootball" hidden><section class="box pack"><h2>eFootball Coins</h2><div class="grid picks" id="efList"></div><p id="noEf" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-robuxIdPass" hidden><section class="box pack"><h2>Robux Via ID Pass</h2><div class="grid picks" id="ridList"></div><p id="no_rid" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-minecraft" hidden><section class="box pack"><h2>Minecraft</h2><div class="grid picks" id="mcList"></div><p id="no_mc" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-gtaV" hidden><section class="box pack"><h2>GTA V</h2><div class="grid picks" id="gtaList"></div><p id="no_gta" hidden>No item matches your search.</p></section></div>
 <div class="view" id="page-contact" hidden><section class="box"><h2>Contact BloxMartBD</h2><p>WhatsApp: 01794993422</p><p>Discord: discord.gg/UHR3TrQKy</p><p class="note">Fast Bangladeshi Support</p><a class="cta" id="chat" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="cta dcl" href="https://discord.gg/UHR3TrQKy" target="_blank" rel="noopener noreferrer">Join our Discord</a><a class="cta" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section></div>
 <section class="box wide" id="admin" hidden><h2>Owner Access</h2>
 <div id="aTabs" role="group" aria-label="Owner sections"></div><div id="aBody"></div>
@@ -254,11 +258,14 @@ main{padding-top:30px}
 <footer>© BloxMartBD • Info Insight | Bangladesh's Premier Roblox Store<br>Independent shop, not affiliated with Roblox or Blox Fruits.</footer>
 <div id="dock" hidden><div class="dhead"><button id="fab" type="button"></button><button id="dockToggle" type="button" aria-label="Collapse or expand order dock"></button></div>
 <div id="dockBody"><div id="roll" aria-label="Quick pick items"></div><div class="dform"><input id="dockUser" maxlength="20" autocomplete="off" aria-label="Enter Your Roblox Username"><a class="cta" id="dockGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a></div><p id="dockMsg" role="alert"></p></div></div>
-<div hidden><p id="fxSel"></p><input id="fxUser"><p id="fxTotal"></p><a id="fxGo"></a><p id="fxMsg"></p><p id="efSel"></p><p id="efTotal"></p><a id="efGo"></a><p id="efMsg"></p></div>
+<div hidden><p id="fxSel"></p><input id="fxUser"><p id="fxTotal"></p><a id="fxGo"></a><p id="fxMsg"></p><p id="efSel"></p><p id="efTotal"></p><a id="efGo"></a><p id="efMsg"></p><p id="gcSel"></p><p id="gcTotal"></p><a id="gcGo"></a><p id="gcMsg"></p><p id="ridSel"></p><p id="ridTotal"></p><a id="ridGo"></a><p id="ridMsg"></p><p id="mcSel"></p><p id="mcTotal"></p><a id="mcGo"></a><p id="mcMsg"></p><p id="gtaSel"></p><p id="gtaTotal"></p><a id="gtaGo"></a><p id="gtaMsg"></p></div>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheethead"><h2 id="sheetTitle">Your Order</h2><button type="button" id="sheetClose" aria-label="Close">×</button></div>
 <ul id="sheetList"></ul><p class="price" id="sheetTotal" aria-live="polite"></p>
 <label><span id="userLabel">Enter Your Roblox Username</span><input id="sheetUser" maxlength="20" autocomplete="off"></label>
 <div id="efFields" hidden><label>Enter Your Konami Email *<input id="efEmail" type="email" maxlength="80" autocomplete="off"></label><label>Enter Password *<input id="efPass" type="password" maxlength="64" autocomplete="off"></label><label>Your Contact WhatsApp/Discord *<input id="efContact" maxlength="40" autocomplete="off"></label></div>
+<div id="gcFields" hidden><h3>Delivery Details</h3><label>Enter whatsapp/ email for Code delivery *<input id="gcContact" maxlength="80" autocomplete="off"></label><p class="note">Digital codes only, no physical card.</p></div>
+<div id="ridFields" hidden><h3>Delivery Details</h3><label>Username *<input id="ridUser" maxlength="40" autocomplete="off" autocapitalize="none"></label><label>Password *<input id="ridPass" type="password" maxlength="100" autocomplete="off"></label><label>WhatsApp/Discord *<input id="ridContact" maxlength="80" autocomplete="off"></label></div>
+<div id="keyFields" hidden><h3>Delivery Details</h3><label>WhatsApp/Email for key delivery *<input id="keyContact" maxlength="80" autocomplete="off"></label></div>
 <div id="sheetSwipes"></div>
 <p class="note center" id="sheetMsg" role="alert"></p>
 <p class="center"><a id="sheetLink" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Or tap here to send on WhatsApp</a></p></dialog>
@@ -377,6 +384,11 @@ const bfgItems = [
 let TSB=false,MODE="store";
 const states={bfg:{rate:1,items:bfgItems.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},rivals:{rate:1,items:rivalsItems.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},tsb:{rate:1,items:tsbGamepasses.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},store:{rate:1,items:Object.entries(FRUITS).flatMap(([r,s])=>s.split(",").map(x=>{const[name,p]=x.split(":");return{name,r,p:+p,stock:true}}))}};
 states.efb={rate:1,items:[["100 Coin",165],["300 Coin",445],["500 Coin",689],["1000 Coin",1340],["2000 Coin",2500]].map(([name,p])=>({name,group:"COINS",p,stock:true}))};
+states.gc={rate:1,items:[[275,415],[360,530],[500,799],[1000,1310],[1500,1980],[2000,2599],[2500,3199]].map(([n,p])=>({name:n+" Robux",group:"CARDS",p,stock:true}))};
+const cat=(group,rows)=>({rate:1,items:rows.map(([name,p])=>({name,group,p,stock:true}))});
+states.rid=cat("PACKS",[[500,680],[1000,1220],[1500,1820],[2000,2399],[2500,2999],[3000,3592]].map(([n,p])=>[n+" Robux",p]));
+states.mc=cat("KEYS",[["Java & Bedrock Edition (Microsoft Key)",2450]]);
+states.gta=cat("KEYS",[["GTA V Key (Rockstar Launcher)",1510]]);
 let state=states.store;
 let rarity="All",selected=null,unlocked=false,fails=0,lockedUntil=0;
 
@@ -403,7 +415,7 @@ for(const m of["bfg","rivals","tsb","store"]){
   MODE=m;TSB=m!=="store";state=states[m];
 }
 const CK="bloxmart_catalog_v2", RK="bloxmart_robux_rate_v2", VK="bloxmart_vouchers_v1", OWNED="bloxmart_owner_edit";
-const CATS={preOrder:["store","Pre-Order",Object.keys(FRUITS)],bfPerms:["bfg","BF Gamepass & Perms",["NEW SPIN & BUNDLES","GAMEPASS","EXP BOOST","PERMANENT FRUITS"]],tsb:["tsb","Battlegrounds",["GAMEPASS","EMOTES","COSMETICS","SPIN"]],rivals:["rivals","Rivals",["BUNDLES","KEYS","SKIN CASE"]],efootball:["efb","eFootball",["COINS"]]};
+const CATS={preOrder:["store","Pre-Order",Object.keys(FRUITS)],bfPerms:["bfg","BF Gamepass & Perms",["NEW SPIN & BUNDLES","GAMEPASS","EXP BOOST","PERMANENT FRUITS"]],tsb:["tsb","Battlegrounds",["GAMEPASS","EMOTES","COSMETICS","SPIN"]],rivals:["rivals","Rivals",["BUNDLES","KEYS","SKIN CASE"]],efootball:["efb","eFootball",["COINS"]],giftcard:["gc","Roblox Gift Card",["CARDS"]],robuxIdPass:["rid","Robux Via ID Pass",["PACKS"]],minecraft:["mc","Minecraft",["KEYS"]],gtaV:["gta","GTA V",["KEYS"]]};
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const idOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||n;
@@ -460,7 +472,7 @@ function deal(subtotal,user){
     else if(!v.active)msg="This code is not active.";
     else if(expired(v))msg="This code has expired.";
     else if(!again&&v.usedCount>=v.maxUses)msg=`Limit reached: all ${v.maxUses} uses are gone.`;
-    else if(v.onePerUser&&!u)msg=MODE==="efb"?"Enter your WhatsApp/Discord contact to use this code.":"Enter your Roblox username to use this code.";
+    else if(v.onePerUser&&!u)msg=MODE==="mc"||MODE==="gta"?"Enter your WhatsApp or email to use this code.":MODE==="gc"?"Enter your WhatsApp or email to use this code.":MODE==="efb"?"Enter your WhatsApp/Discord contact to use this code.":"Enter your Roblox username to use this code.";
     else if(!again&&v.onePerUser&&(v.usedBy.includes("@device")||v.usedBy.includes(u)))msg="Already used on this browser or username.";
     else if(subtotal<=0||subtotal<v.minOrder)msg=`Minimum order is ৳ ${num(v.minOrder||1)}.`;
     else{
@@ -567,8 +579,17 @@ const showFruits=makePicker({mode:"store",filter:g=>rarity==="All"||g.r===rarity
 const showRivals=makePicker({mode:"rivals",grids:[["BUNDLES","rvB"],["KEYS","rvK"],["SKIN CASE","rvS"]],none:"noRv",sel:"rvSel",user:"rvUser",total:"rvTotal",go:"rvGo",msg:"rvMsg",intro:"Hi BloxMartBD, I want to order Rivals items:\nPage: Rivals"});
 const efValue=id=>$(id).value.trim();
 const efProblem=()=>!/^\S+@\S+\.\S+$/.test(efValue("efEmail"))?["efEmail","Please enter your Konami email."]:!$("efPass").value?["efPass","Please enter your password."]:!efValue("efContact")?["efContact","Please enter your WhatsApp or Discord contact."]:null;
-const showEfb=makePicker({mode:"efb",problem:efProblem,details:()=>["Konami Email: "+efValue("efEmail"),"Password: "+$("efPass").value,"Contact WhatsApp/Discord: "+efValue("efContact")],grids:[["COINS","efList"]],none:"noEf",sel:"efSel",user:"efContact",total:"efTotal",go:"efGo",msg:"efMsg",intro:"Hi BloxMartBD, I want to order eFootball coins:\nPage: eFootball"});
+const showEfb=makePicker({mode:"efb",fields:"efFields",problem:efProblem,details:()=>["Konami Email: "+efValue("efEmail"),"Password: "+$("efPass").value,"Contact WhatsApp/Discord: "+efValue("efContact")],grids:[["COINS","efList"]],none:"noEf",sel:"efSel",user:"efContact",total:"efTotal",go:"efGo",msg:"efMsg",intro:"Hi BloxMartBD, I want to order eFootball coins:\nPage: eFootball"});
+const gcProblem=()=>{const v=efValue("gcContact");return /^\S+@\S+\.\S+$/.test(v)||/^\+?[\d\s-]{10,}$/.test(v)?null:["gcContact","Please enter a WhatsApp number or email for code delivery."]};
+const showGc=makePicker({mode:"gc",fields:"gcFields",problem:gcProblem,details:()=>["Code delivery (WhatsApp/email): "+efValue("gcContact")],grids:[["CARDS","gcList"]],none:"noGc",sel:"gcSel",user:"gcContact",total:"gcTotal",go:"gcGo",msg:"gcMsg",intro:"Hi BloxMartBD, I want to order Roblox Gift Card codes (digital):\nPage: Roblox Gift Card"});
+const ridProblem=()=>!efValue("ridUser")?["ridUser","Please enter your username."]:!$("ridPass").value?["ridPass","Please enter your password."]:!efValue("ridContact")?["ridContact","Please enter your WhatsApp or Discord."]:null;
+const keyProblem=()=>{const v=efValue("keyContact");return /^\S+@\S+\.\S+$/.test(v)||/^\+?[\d\s-]{10,}$/.test(v)?null:["keyContact","Please enter a WhatsApp number or email for key delivery."]};
+const idPicker=(mode,fields,user,problem,details,group,title)=>makePicker({mode,fields,user,problem,details,grids:[[group,mode+"List"]],none:"no_"+mode,sel:mode+"Sel",total:mode+"Total",go:mode+"Go",msg:mode+"Msg",intro:`Hi BloxMartBD, I want to order:\nPage: ${title}`});
+const keyDetails=()=>["Key delivery (WhatsApp/Email): "+efValue("keyContact")];
+const extra={rid:idPicker("rid","ridFields","ridUser",ridProblem,()=>["Username: "+efValue("ridUser"),"Password: "+$("ridPass").value,"WhatsApp/Discord: "+efValue("ridContact")],"PACKS","Robux Via ID Pass"),mc:idPicker("mc","keyFields","keyContact",keyProblem,keyDetails,"KEYS","Minecraft"),gta:idPicker("gta","keyFields","keyContact",keyProblem,keyDetails,"KEYS","GTA V")};
 function show(){
+  if(extra[MODE]){extra[MODE]();return}
+  if(MODE==="gc"){showGc();return}
   if(MODE==="efb"){showEfb();return}
   if(TSB){MODE==="bfg"?showBfg():MODE==="rivals"?showRivals():showTsb();return}
   showFruits();
@@ -589,7 +610,7 @@ function refreshStore(){
   for(const P of Object.values(pickers))P.prune();
   $("roll").dataset.mode="";
   for(const e of document.querySelectorAll(".rate"))e.textContent=states.store.rate;
-  update();showFruits();showBfg();showTsb();showRivals();showEfb();
+  update();showFruits();showBfg();showTsb();showRivals();showEfb();showGc();Object.values(extra).forEach(f=>f());
   sync();
 }
 function saveAndSyncStore(){
@@ -696,7 +717,7 @@ $("user").oninput=()=>{$("user").value=$("user").value.replace(/[^A-Za-z0-9_]/g,
 }
 $("chat").href=wa("Hello BloxMartBD! I need help with an order.");
 $("q").oninput=show;
-$("q").onkeydown=e=>{if(e.key==="Enter")$(MODE==="bfg"?"gpN":MODE==="rivals"?"rvB":MODE==="efb"?"efList":TSB?"tbG":"fruits").scrollIntoView()};
+$("q").onkeydown=e=>{if(e.key==="Enter")$(MODE==="bfg"?"gpN":MODE==="rivals"?"rvB":MODE==="efb"?"efList":MODE==="gc"?"gcList":extra[MODE]?MODE+"List":TSB?"tbG":"fruits").scrollIntoView()};
 
 const openLogin=()=>{
   if(unlocked){$("admin").scrollIntoView();return}
@@ -743,7 +764,7 @@ $("reset").onclick=()=>{
 $("lock").onclick=lock;
 render();
 
-const PAGES=["home","robux","fruits","perms","tsb","rivals","efootball","contact"];
+const PAGES=["home","robux","giftcard","robuxIdPass","fruits","perms","tsb","rivals","efootball","minecraft","gtaV","contact"];
 let current=null,leaving=null;
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease="cubic-bezier(0.22, 1, 0.36, 1)";
@@ -759,7 +780,7 @@ function endLeave(){
 }
 function view(){
   const h=location.hash.slice(1),page=PAGES.includes(h)?h:"home";
-  TSB=["tsb","rivals","perms","efootball"].includes(page);MODE=page==="perms"?"bfg":page==="efootball"?"efb":TSB?page:"store";state=states[MODE];
+  TSB=["tsb","rivals","perms","efootball","giftcard","robuxIdPass","minecraft","gtaV"].includes(page);MODE=page==="perms"?"bfg":page==="efootball"?"efb":page==="giftcard"?"gc":page==="robuxIdPass"?"rid":page==="minecraft"?"mc":page==="gtaV"?"gta":TSB?page:"store";state=states[MODE];
   endLeave();
   const prev=current;current=page;
   const dir=prev&&prev!==page?Math.sign(PAGES.indexOf(page)-PAGES.indexOf(prev)):0;
@@ -834,7 +855,7 @@ function sync(){
 function openSheet(){
   const P=active();if(!P||$("sheet").open)return;
   $("sheetUser").value=$(P.c.user).value;$("userLabel").textContent=P.c.required?"Enter Your Roblox Username *":"Enter Your Roblox Username (optional)";
-  $("sheetMsg").textContent="";$("efFields").hidden=!P.c.details;$("sheetUser").parentElement.hidden=!!P.c.details;reset();$("sheet").showModal();sync();
+  $("sheetMsg").textContent="";for(const id of["efFields","gcFields","ridFields","keyFields"])$(id).hidden=P.c.fields!==id;$("sheetUser").parentElement.hidden=!!P.c.details;reset();$("sheet").showModal();sync();
 }
 let startY=null;
 $("fab").onclick=openSheet;
@@ -852,7 +873,7 @@ $("fab").onpointerup=e=>{if(startY!==null&&startY-e.clientY>20)openSheet();start
 $("sheetClose").onclick=()=>$("sheet").close();
 $("sheetUser").oninput=()=>{const P=active();$(P.c.user).value=$("sheetUser").value;$(P.c.user).oninput();$("sheetUser").value=$(P.c.user).value;$("sheetMsg").textContent="";sync()};
 const needName=()=>{const P=active();if(P?.c.problem){const bad=P.c.problem();if(bad){$("sheetMsg").textContent=bad[1];$(bad[0]).focus()}return}$("sheetMsg").textContent="Please enter your Roblox username.";$("sheetUser").focus()};
-for(const id of["efEmail","efPass","efContact"])$(id).oninput=()=>{$("sheetMsg").textContent="";pickers.efb.refresh();sync()};
+for(const id of["efEmail","efPass","efContact","gcContact","ridUser","ridPass","ridContact","keyContact"])$(id).oninput=()=>{$("sheetMsg").textContent="";active()?.refresh();sync()};
 $("sheetLink").onclick=()=>{if(!$("sheetLink").getAttribute("href"))needName()};
 const DISCORD="https://discord.gg/UHR3TrQKy",swipes=[];
 let toastTimer;
