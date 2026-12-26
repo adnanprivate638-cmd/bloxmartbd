@@ -213,23 +213,10 @@ main{padding-top:30px}
 #toast a{color:#fff;display:block}#toast textarea{display:block;width:80vw;max-width:420px;height:130px;margin-top:8px}
 .cta.dcl{background:#5865f2;color:#fff}
 @media(max-height:900px){#dockBody{max-height:62vh;overflow-y:auto}}
-.pay{margin-top:12px;text-align:left}.pay .opts{display:flex;gap:8px;flex-wrap:wrap}.pay .opts button{white-space:nowrap}
-.pay [aria-pressed=true]{background:var(--gold);color:#2b1c00}
-.bk{border:1px solid #e2136e;border-radius:14px;padding:12px;margin-top:8px}.bk>b{display:inline-block;background:#e2136e;color:#fff;border-radius:99px;padding:4px 10px;font-size:13px}
-.bk .num{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:800;margin:8px 0}
-.rcpt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0}
-.paid{width:100%;margin-top:10px;padding:13px;border:0;border-radius:99px;background:#e2136e;color:#fff;font-weight:800;font-size:16px;white-space:nowrap;cursor:pointer}
-.slip{background:#fffdf6;color:#14212b;border-radius:6px;padding:16px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
-.slip h3{text-align:center;color:#14212b;font-size:20px}.slip hr{border:0;border-top:2px dashed #9aa5ac;margin:10px 0}
-.slip .ln{display:flex;justify-content:space-between;gap:12px}.slip .ln b{text-align:right}.slip .sum{font-size:18px;font-weight:800}
-.st{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:800;font-size:12px;background:#475569;color:#fff}
-.st.Declined{background:#c81e1e}.st.Processing{background:#fbbf24;color:#2b1c00}.st.Delivered{background:#15803d}
-#rcptDlg{margin:auto;width:min(94vw,440px);max-height:90vh;overflow-y:auto;border:0;border-radius:18px;padding:14px;background:#082336;color:#f1f5f9}
-#rcptDlg::backdrop{background:#020912cc}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#contact" data-page="contact">Contact</a><a href="#orders" data-page="orders">Orders</a><button id="owner" type="button">Owner Access</button></nav></header>
+<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></header>
 <main>
 <div class="view" id="page-home"><div class="hero"><p class="eyebrow">INFO INSIGHT</p><h1><span>BloxMart</span><span>BD</span></h1><p class="sub">Welcome to BloxMartBD: Robux, Blox Fruits and gamepasses in Bangladesh</p></div><section class="box"><h2>Why shop with us</h2><div class="grid"><div class="tile"><b>⚡ Instant Payout</b><small>Group transfer within 5 mins for eligible members. New members must be in the group for 14 days before Roblox allows a payout.</small></div><div class="tile"><b>💰 Flat Rate</b><small>1 Robux = <span class="rate">1</span> BDT</small></div><div class="tile"><b>🔒 Your Login Stays Yours</b><small>No password or account access needed</small></div><div class="tile"><b>💬 WhatsApp <span class="nowrap">8801794993422</span></b><small>Fast Bangladeshi Support</small></div></div><a class="cta join" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section><div class="quick"><a href="#robux">Robux Shop →</a><a href="#fruits">Blox Fruits Pre-Order →</a><a href="#tsb">The Strongest Battlegrounds →</a></div></div>
 <div class="view" id="page-robux" hidden><section class="box" id="robux"><h2>ROBLOX / ROBUX SHOP - Instant Group Payout</h2>
@@ -255,14 +242,12 @@ main{padding-top:30px}
 <div class="view" id="page-tsb" hidden><section class="box pack"><div class="center"><span class="badge">Global</span><p class="total" id="tsbTotal" aria-live="polite"></p></div><div id="tbG-box"><h3>GAMEPASS</h3><div class="grid picks" id="tbG"></div></div><div id="tbE-box"><h3>EMOTES</h3><div class="grid picks" id="tbE"></div></div><div id="tbC-box"><h3>COSMETICS</h3><div class="grid picks" id="tbC"></div></div><div id="tbS-box"><h3>SPIN</h3><div class="grid picks" id="tbS"></div></div><p id="noPass" hidden>No item matches your search.</p><div class="bar"><h3>DELIVERY DETAILS</h3><p id="sel" aria-live="polite"></p><label>Enter Your Roblox Username *<input id="tsbUser" maxlength="20" autocomplete="off" required></label><a class="cta" id="tsbGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="tsbMsg" role="alert"></p></div></section></div>
 <div class="view" id="page-rivals" hidden><div class="hero"><h1 class="page">Rivals</h1><p class="sub">Bundles, keys and skin cases</p></div><section class="box" id="rvB-box"><h2>BUNDLES</h2><div class="grid picks" id="rvB"></div></section><section class="box" id="rvK-box"><h2>KEYS</h2><div class="grid picks" id="rvK"></div></section><section class="box" id="rvS-box"><h2>SKIN CASE</h2><div class="grid picks" id="rvS"></div></section><p id="noRv" hidden>No item matches your search.</p><section class="box" hidden><h2>Order Summary</h2><p id="rvSel" aria-live="polite"></p><p class="total" id="rvTotal" aria-live="polite"></p><label>Enter Your Roblox Username (optional)<input id="rvUser" maxlength="20" autocomplete="off"></label><a class="cta bar-cta" id="rvGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="rvMsg" role="alert"></p></section></div>
 <div class="view" id="page-contact" hidden><section class="box"><h2>Contact BloxMartBD</h2><p>WhatsApp: 01794993422</p><p>Discord: discord.gg/UHR3TrQKy</p><p class="note">Fast Bangladeshi Support</p><a class="cta" id="chat" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="cta dcl" href="https://discord.gg/UHR3TrQKy" target="_blank" rel="noopener noreferrer">Join our Discord</a><a class="cta" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section></div>
-<div class="view" id="page-orders" hidden><section class="box"><h2>Orders</h2><p class="note">bKash receipts saved on this device. The shop still has to verify each payment.</p><input id="oq" type="search" placeholder="Search Order ID, TrxID, number or item" aria-label="Search orders"><button type="button" class="vbtn" id="oclear">Clear All</button><div id="olist"></div></section></div>
 <section class="box wide" id="admin" hidden><h2>Owner Access</h2>
 <div id="aTabs" role="group" aria-label="Owner sections"></div><div id="aBody"></div>
 <p class="note" id="status" aria-live="polite"></p>
 <button class="btn" id="export" type="button">Copy Config JSON</button><button class="btn" id="publish" type="button">Download Updated index.html (Publish Live)</button><button class="btn" id="reset" type="button">Reset Catalog to Default</button><button class="btn" id="lock" type="button">Lock / Exit Owner Mode</button>
 <textarea id="out" rows="6" readonly hidden aria-label="Exported config"></textarea></section>
 </main>
-<dialog id="rcptDlg" aria-labelledby="rcptTitle"><h2 id="rcptTitle">BloxMartBD Order Receipt</h2><div id="rcptBody"></div><div class="abar" id="rcptBar"></div></dialog>
 <dialog id="dlg"><h2>Owner Access</h2><form id="login" autocomplete="off" novalidate><input id="email" type="email" placeholder="Email address" aria-label="Email" autocomplete="off"><input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password"><button class="btn" id="unlock">Sign in</button><button class="btn" type="button" id="cancel">Cancel</button></form><p class="note" id="msg" aria-live="polite"></p></dialog>
 <footer>© BloxMartBD • Info Insight | Bangladesh's Premier Roblox Store<br>Independent shop, not affiliated with Roblox or Blox Fruits.</footer>
 <div id="dock" hidden><div class="dhead"><button id="fab" type="button"></button><button id="dockToggle" type="button" aria-label="Collapse or expand order dock"></button></div>
@@ -282,33 +267,32 @@ const PUBLISHED = null;
 // PASTE YOUR FIREBASE SETTINGS HERE (Project settings). The web API key is safe to be public.
 const FIREBASE_URL="";     // https://YOUR-PROJECT-default-rtdb.firebaseio.com
 const FIREBASE_API_KEY=""; // Web API Key
-let remote=null;
 
 // The Strongest Battlegrounds gamepasses. price is in BDT: edit it here to change it for everyone.
 const tsbGamepasses = [
-  { name: "Early Access", group: "GAMEPASS", price: 285, stock: true },
-  { name: "Private Server", group: "GAMEPASS", price: 499, stock: true },
-  { name: "VIP", group: "GAMEPASS", price: 299, stock: true },
-  { name: "Awakening Outfit", group: "GAMEPASS", price: 99, stock: true },
-  { name: "The Strongest", group: "GAMEPASS", price: 299, stock: true },
-  { name: "The Fallen", group: "GAMEPASS", price: 299, stock: true },
-  { name: "Kill Sound", group: "GAMEPASS", price: 199, stock: true },
-  { name: "Emote Second Page", group: "EMOTES", price: 99, stock: true },
-  { name: "Extra Emote Slot", group: "EMOTES", price: 99, stock: true },
-  { name: "5 Emotes", group: "EMOTES", price: 100, stock: true },
-  { name: "10 Emotes", group: "EMOTES", price: 200, stock: true },
-  { name: "50 Emotes", group: "EMOTES", price: 900, stock: true },
-  { name: "Random Emote", group: "EMOTES", price: 50, stock: true },
-  { name: "3 Cosmetics", group: "COSMETICS", price: 100, stock: true },
-  { name: "5 Cosmetics", group: "COSMETICS", price: 150, stock: true },
-  { name: "1 Spin", group: "SPIN", price: 50, stock: true }
+  { name: "Early Access", group: "GAMEPASS", price: 295, stock: true },
+  { name: "Private Server", group: "GAMEPASS", price: 470, stock: true },
+  { name: "VIP", group: "GAMEPASS", price: 296, stock: true },
+  { name: "Awakening Outfit", group: "GAMEPASS", price: 105, stock: true },
+  { name: "The Strongest", group: "GAMEPASS", price: 205, stock: true },
+  { name: "The Fallen", group: "GAMEPASS", price: 399, stock: true },
+  { name: "Kill Sound", group: "GAMEPASS", price: 203, stock: true },
+  { name: "Emote Second Page", group: "EMOTES", price: 105, stock: true },
+  { name: "Extra Emote Slot", group: "EMOTES", price: 105, stock: true },
+  { name: "5 Emotes", group: "EMOTES", price: 132, stock: true },
+  { name: "10 Emotes", group: "EMOTES", price: 233, stock: true },
+  { name: "50 Emotes", group: "EMOTES", price: 1085, stock: true },
+  { name: "Random Emote", group: "EMOTES", price: 46, stock: true },
+  { name: "3 Cosmetics", group: "COSMETICS", price: 230, stock: true },
+  { name: "5 Cosmetics", group: "COSMETICS", price: 400, stock: true },
+  { name: "1 Spin", group: "SPIN", price: 89, stock: true }
 ];
 const FRUITS={
  Common:"Rocket:5,Spin:8,Blade:8,Spring:8,Bomb:8,Smoke:10,Spike:11",
  Uncommon:"Flame:14,Ice:18,Sand:18,Dark:18,Eagle:20,Diamond:22",
  Rare:"Light:25,Rubber:24,Ghost:24,Magma:27",
- Legendary:"Quake:30,Love:50,Creation:50,Spider:55,Sound:60,Phoenix:59,Portal:90,Buddha:90,Blizzard:90,Pain:100,Lightning:120",
- Mythical:"Shadow:80,Gravity:100,Mammoth:110,Spirit:115,T-Rex:120,Dough:125,Gas:155,Yeti:175,Tiger:180,Magnet:230,Venom:260,Kitsune:465,Dragon (East):1690,Dragon (West):2210"
+ Legendary:"Quake:30,Love:30,Creation:31,Spider:32,Sound:34,Phoenix:35,Portal:65,Buddha:65,Blizzard:50,Pain:65,Lightning:75",
+ Mythical:"Shadow:50,Gravity:65,Mammoth:65,Spirit:70,T-Rex:75,Dough:80,Gas:120,Yeti:150,Tiger:150,Magnet:250,Venom:260,Kitsune:465,Dragon (East):1690,Dragon (West):2210"
 };
 const WHATSAPP="8801794993422", GROUP_URL="https://www.roblox.com/share/g/134984972";
 const MIN=50, MAX=10000, $=id=>document.getElementById(id);
@@ -318,74 +302,74 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const good=(n,max=1e6)=>typeof n==="number"&&Number.isFinite(n)&&n>0&&n<=max;
 // Rivals prices in BDT. Only Exogun (560) is a real price; the rest are placeholders.
 const rivalsItems = [
-  { name: "Standard Weapons Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Heavy Duty Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Medkit Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Exogun Bundle", group: "BUNDLES", price: 560, stock: true },
-  { name: "Classic Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Pirate Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Prop Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Nostalgia Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Balloon Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "Pixel Bundle", group: "BUNDLES", price: 500, stock: true },
-  { name: "40 Mega Key Bundle", group: "KEYS", price: 100, stock: true },
-  { name: "90 Super Key Bundle", group: "KEYS", price: 200, stock: true },
-  { name: "450 Ultra Key Bundle", group: "KEYS", price: 900, stock: true },
-  { name: "1,100 Legendary Key Bundle", group: "KEYS", price: 2000, stock: true },
-  { name: "1× Skin Case 1", group: "SKIN CASE", price: 100, stock: true },
-  { name: "1× Skin Case 2", group: "SKIN CASE", price: 100, stock: true },
-  { name: "1× Skin Case 3", group: "SKIN CASE", price: 100, stock: true }
+  { name: "Standard Weapons Bundle", group: "BUNDLES", price: 832, stock: true },
+  { name: "Heavy Duty Bundle", group: "BUNDLES", price: 1462, stock: true },
+  { name: "Medkit Bundle", group: "BUNDLES", price: 248, stock: true },
+  { name: "Exogun Bundle", group: "BUNDLES", price: 570, stock: true },
+  { name: "Classic Bundle", group: "BUNDLES", price: 893, stock: true },
+  { name: "Pirate Bundle", group: "BUNDLES", price: 725, stock: true },
+  { name: "Prop Bundle", group: "BUNDLES", price: 715, stock: true },
+  { name: "Nostalgia Bundle", group: "BUNDLES", price: 2005, stock: true },
+  { name: "Balloon Bundle", group: "BUNDLES", price: 710, stock: true },
+  { name: "Pixel Bundle", group: "BUNDLES", price: 539, stock: true },
+  { name: "40 Mega Key Bundle", group: "KEYS", price: 210, stock: true },
+  { name: "90 Super Key Bundle", group: "KEYS", price: 399, stock: true },
+  { name: "450 Ultra Key Bundle", group: "KEYS", price: 1655, stock: true },
+  { name: "1,100 Legendary Key Bundle", group: "KEYS", price: 3555, stock: true },
+  { name: "1× Skin Case 1", group: "SKIN CASE", price: 249, stock: true },
+  { name: "1× Skin Case 2", group: "SKIN CASE", price: 249, stock: true },
+  { name: "1× Skin Case 3", group: "SKIN CASE", price: 249, stock: true }
 ];
 // Blox Fruits gamepass and perm prices in BDT. Only 7987 came from the owner; the rest are placeholders.
 const bfgItems = [
-  { name: "1 Roll", group: "NEW SPIN & BUNDLES", price: 50, stock: true },
-  { name: "3 Roll", group: "NEW SPIN & BUNDLES", price: 140, stock: true },
-  { name: "10 Roll", group: "NEW SPIN & BUNDLES", price: 450, stock: true },
-  { name: "50 Roll", group: "NEW SPIN & BUNDLES", price: 2200, stock: true },
-  { name: "2026 Ultimate Bundle", group: "NEW SPIN & BUNDLES", price: 7987, stock: true },
-  { name: "Toxic Bundle", group: "NEW SPIN & BUNDLES", price: 2000, stock: true },
-  { name: "Element bundle", group: "NEW SPIN & BUNDLES", price: 2000, stock: true },
-  { name: "Fruit Notifier", group: "GAMEPASS", price: 2700, stock: true },
-  { name: "Dark Blade", group: "GAMEPASS", price: 1200, stock: true },
-  { name: "2X Mastery", group: "GAMEPASS", price: 450, stock: true },
-  { name: "2X Money", group: "GAMEPASS", price: 450, stock: true },
-  { name: "1+ Fruit Storage", group: "GAMEPASS", price: 400, stock: true },
-  { name: "2X Drop Chance", group: "GAMEPASS", price: 350, stock: true },
-  { name: "Faster Boat", group: "GAMEPASS", price: 350, stock: true },
-  { name: "Refund Stats", group: "GAMEPASS", price: 75, stock: true },
-  { name: "1 Hour exp boost", group: "EXP BOOST", price: 50, stock: true },
-  { name: "2 Hour exp boost", group: "EXP BOOST", price: 90, stock: true },
-  { name: "3 Hour exp boost", group: "EXP BOOST", price: 130, stock: true },
-  { name: "6 Hour Exp Boost", group: "EXP BOOST", price: 240, stock: true },
-  { name: "12 Hour Exp Boost", group: "EXP BOOST", price: 450, stock: true },
-  { name: "24 Hour Exp Boost", group: "EXP BOOST", price: 800, stock: true },
-  { name: "Permanent Dragon", group: "PERMANENT FRUITS", price: 5000, stock: true },
-  { name: "Permanent Control", group: "PERMANENT FRUITS", price: 4000, stock: true },
-  { name: "Permanent Kitsune", group: "PERMANENT FRUITS", price: 4000, stock: true },
-  { name: "Permanent Magnet", group: "PERMANENT FRUITS", price: 3500, stock: true },
-  { name: "Permanent Venom", group: "PERMANENT FRUITS", price: 2450, stock: true },
-  { name: "Permanent Yeti", group: "PERMANENT FRUITS", price: 3000, stock: true },
-  { name: "Permanent Tiger", group: "PERMANENT FRUITS", price: 3000, stock: true },
-  { name: "Permanent Spirit", group: "PERMANENT FRUITS", price: 2550, stock: true },
-  { name: "Permanent Gas", group: "PERMANENT FRUITS", price: 2500, stock: true },
-  { name: "Permanent Shadow", group: "PERMANENT FRUITS", price: 2425, stock: true },
-  { name: "Permanent T-Rex", group: "PERMANENT FRUITS", price: 2350, stock: true },
-  { name: "Permanent Dough", group: "PERMANENT FRUITS", price: 2400, stock: true },
-  { name: "Permanent Mammoth", group: "PERMANENT FRUITS", price: 2350, stock: true },
-  { name: "Permanent Gravity", group: "PERMANENT FRUITS", price: 2300, stock: true },
-  { name: "Permanent Blizzard", group: "PERMANENT FRUITS", price: 2250, stock: true },
-  { name: "Permanent Pain", group: "PERMANENT FRUITS", price: 2300, stock: true },
-  { name: "Permanent Lightning", group: "PERMANENT FRUITS", price: 2100, stock: true },
-  { name: "Permanent Portal", group: "PERMANENT FRUITS", price: 2000, stock: true },
-  { name: "Permanent Sound", group: "PERMANENT FRUITS", price: 1700, stock: true },
-  { name: "Permanent Buddha", group: "PERMANENT FRUITS", price: 1650, stock: true },
-  { name: "Permanent Magma", group: "PERMANENT FRUITS", price: 1300, stock: true },
-  { name: "Permanent Ghost", group: "PERMANENT FRUITS", price: 1275, stock: true },
-  { name: "Permanent Light", group: "PERMANENT FRUITS", price: 1100, stock: true },
-  { name: "Permanent Dark", group: "PERMANENT FRUITS", price: 950, stock: true },
-  { name: "Permanent Ice", group: "PERMANENT FRUITS", price: 750, stock: true },
-  { name: "Permanent Flame", group: "PERMANENT FRUITS", price: 550, stock: true },
-  { name: "Permanent Rocket", group: "PERMANENT FRUITS", price: 50, stock: true }
+  { name: "1 Roll", group: "NEW SPIN & BUNDLES", price: 184, stock: true },
+  { name: "3 Roll", group: "NEW SPIN & BUNDLES", price: 478, stock: true },
+  { name: "10 Roll", group: "NEW SPIN & BUNDLES", price: 1428, stock: true },
+  { name: "50 Roll", group: "NEW SPIN & BUNDLES", price: 6690, stock: true },
+  { name: "2026 Ultimate Bundle", group: "NEW SPIN & BUNDLES", price: 7999, stock: true },
+  { name: "Toxic Bundle", group: "NEW SPIN & BUNDLES", price: 4170, stock: true },
+  { name: "Element bundle", group: "NEW SPIN & BUNDLES", price: 2499, stock: true },
+  { name: "Fruit Notifier", group: "GAMEPASS", price: 2180, stock: true },
+  { name: "Dark Blade", group: "GAMEPASS", price: 980, stock: true },
+  { name: "2X Mastery", group: "GAMEPASS", price: 400, stock: true },
+  { name: "2X Money", group: "GAMEPASS", price: 400, stock: true },
+  { name: "1+ Fruit Storage", group: "GAMEPASS", price: 370, stock: true },
+  { name: "2X Drop Chance", group: "GAMEPASS", price: 310, stock: true },
+  { name: "Faster Boat", group: "GAMEPASS", price: 310, stock: true },
+  { name: "Refund Stats", group: "GAMEPASS", price: 70, stock: true },
+  { name: "1 Hour exp boost", group: "EXP BOOST", price: 100, stock: true },
+  { name: "2 Hour exp boost", group: "EXP BOOST", price: 90, stock: false },
+  { name: "3 Hour exp boost", group: "EXP BOOST", price: 130, stock: false },
+  { name: "6 Hour Exp Boost", group: "EXP BOOST", price: 240, stock: false },
+  { name: "12 Hour Exp Boost", group: "EXP BOOST", price: 735, stock: true },
+  { name: "24 Hour Exp Boost", group: "EXP BOOST", price: 1190, stock: true },
+  { name: "Permanent Dragon", group: "PERMANENT FRUITS", price: 3780, stock: true },
+  { name: "Permanent Control", group: "PERMANENT FRUITS", price: 3050, stock: true },
+  { name: "Permanent Kitsune", group: "PERMANENT FRUITS", price: 3049, stock: true },
+  { name: "Permanent Magnet", group: "PERMANENT FRUITS", price: 2830, stock: true },
+  { name: "Permanent Venom", group: "PERMANENT FRUITS", price: 2830, stock: true },
+  { name: "Permanent Yeti", group: "PERMANENT FRUITS", price: 2300, stock: true },
+  { name: "Permanent Tiger", group: "PERMANENT FRUITS", price: 2295, stock: true },
+  { name: "Permanent Spirit", group: "PERMANENT FRUITS", price: 1210, stock: true },
+  { name: "Permanent Gas", group: "PERMANENT FRUITS", price: 1988, stock: true },
+  { name: "Permanent Shadow", group: "PERMANENT FRUITS", price: 1915, stock: true },
+  { name: "Permanent T-Rex", group: "PERMANENT FRUITS", price: 1861, stock: true },
+  { name: "Permanent Dough", group: "PERMANENT FRUITS", price: 1899, stock: true },
+  { name: "Permanent Mammoth", group: "PERMANENT FRUITS", price: 1855, stock: true },
+  { name: "Permanent Gravity", group: "PERMANENT FRUITS", price: 1760, stock: true },
+  { name: "Permanent Blizzard", group: "PERMANENT FRUITS", price: 1740, stock: true },
+  { name: "Permanent Pain", group: "PERMANENT FRUITS", price: 1705, stock: true },
+  { name: "Permanent Lightning", group: "PERMANENT FRUITS", price: 1656, stock: true },
+  { name: "Permanent Portal", group: "PERMANENT FRUITS", price: 1585, stock: true },
+  { name: "Permanent Sound", group: "PERMANENT FRUITS", price: 1499, stock: true },
+  { name: "Permanent Buddha", group: "PERMANENT FRUITS", price: 1310, stock: true },
+  { name: "Permanent Magma", group: "PERMANENT FRUITS", price: 1015, stock: true },
+  { name: "Permanent Ghost", group: "PERMANENT FRUITS", price: 1005, stock: true },
+  { name: "Permanent Light", group: "PERMANENT FRUITS", price: 870, stock: true },
+  { name: "Permanent Dark", group: "PERMANENT FRUITS", price: 750, stock: true },
+  { name: "Permanent Ice", group: "PERMANENT FRUITS", price: 670, stock: true },
+  { name: "Permanent Flame", group: "PERMANENT FRUITS", price: 455, stock: true },
+  { name: "Permanent Rocket", group: "PERMANENT FRUITS", price: 46, stock: true }
 ];
 let TSB=false,MODE="store";
 const states={bfg:{rate:1,items:bfgItems.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},rivals:{rate:1,items:rivalsItems.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},tsb:{rate:1,items:tsbGamepasses.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},store:{rate:1,items:Object.entries(FRUITS).flatMap(([r,s])=>s.split(",").map(x=>{const[name,p]=x.split(":");return{name,r,p:+p,stock:true}}))}};
@@ -413,9 +397,8 @@ function merge(d){
 const snapshot=()=>({rate:state.rate,items:state.items.map(f=>({name:f.name,p:f.p,stock:f.stock}))});
 for(const m of["bfg","rivals","tsb","store"]){
   MODE=m;TSB=m!=="store";state=states[m];
-  try{merge(JSON.parse(localStorage.getItem(key())))}catch{}
 }
-const CK="bloxmart_catalog_v1", RK="bloxmart_robux_rate_v1", VK="bloxmart_vouchers_v1", OWNED="bloxmart_owner_edit";
+const CK="bloxmart_catalog_v2", RK="bloxmart_robux_rate_v2", VK="bloxmart_vouchers_v1", OWNED="bloxmart_owner_edit";
 const CATS={preOrder:["store","Pre-Order",Object.keys(FRUITS)],bfPerms:["bfg","BF Gamepass & Perms",["NEW SPIN & BUNDLES","GAMEPASS","EXP BOOST","PERMANENT FRUITS"]],tsb:["tsb","Battlegrounds",["GAMEPASS","EMOTES","COSMETICS","SPIN"]],rivals:["rivals","Rivals",["BUNDLES","KEYS","SKIN CASE"]]};
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -431,7 +414,8 @@ function load(d,rate){
     states[m].items=d[k].filter(x=>x&&typeof x.name==="string"&&good(x.price)&&cats.includes(x.cat)).map(x=>{const id=x.id||idOf(x.name);return{...old.get(id),id,name:x.name,p:Number(x.price),stock:x.stock!==false,[k==="preOrder"?"r":"group"]:x.cat}});
   }
 }
-function loadSaved(){const older=lget("bloxmart_catalog_v3");load(lget(CK)||older,lget(RK)??older?.rate)}
+function loadSaved(){load(lget(CK),lget(RK))}
+try{localStorage.removeItem("bloxmart_orders_v1");localStorage.removeItem("bloxmart_payment_v1")}catch{}
 const loadPublished=()=>PUBLISHED&&load(PUBLISHED[CK],PUBLISHED[RK]);
 // The owner's browser keeps its own edits; every other visitor gets the published config.
 if(lget(OWNED)){loadPublished();loadSaved()}else{loadSaved();loadPublished()}
@@ -584,17 +568,16 @@ function refreshStore(){
   for(const e of document.querySelectorAll(".rate"))e.textContent=states.store.rate;
   update();showFruits();showBfg();showTsb();showRivals();
   sync();
-  if(payBoxes.length){paintPay();paintOrders()}
 }
 function saveAndSyncStore(){
-  const ok=[lset(PK,pay),lset(CK,catalog()),lset(RK,states.store.rate),lset(VK,vouchers())].every(Boolean);
+  const ok=[lset(CK,catalog()),lset(RK,states.store.rate),lset(VK,vouchers())].every(Boolean);
   refreshStore();
   return ok;
 }
 const saved=ok=>ok?"Saved. The store is updated.":"Updated on screen, but this browser blocked saving.";
 function fill(){
   if(!unlocked)return;
-  const tabs=[...Object.entries(CATS).map(([k,c])=>[k,c[1]]),["rate","Robux Rate"],["vouchers","Vouchers"],["payments","Payments"],["orders","Orders"]];
+  const tabs=[...Object.entries(CATS).map(([k,c])=>[k,c[1]]),["rate","Robux Rate"],["vouchers","Vouchers"]];
   $("aTabs").replaceChildren(...tabs.map(([k,t])=>{const b=btn(t,()=>{tab=k;find="";say("");fill()});b.setAttribute("aria-pressed",k===tab);return b}));
   const body=$("aBody");body.replaceChildren();
   if(tab==="rate"){
@@ -606,8 +589,6 @@ function fill(){
     r.onblur=commitRate;r.onchange=commitRate;
     body.append(field("BDT per Robux",r),btn("Save Page Changes",commitRate));
   }else if(tab==="vouchers")voucherTab(body);
-  else if(tab==="payments")payTab(body);
-  else if(tab==="orders")ordersTab(body);
   else catalogTab(body,tab);
 }
 function catalogTab(body,k){
@@ -676,7 +657,7 @@ function voucherTab(body){
         el("div",{className:"abar"},btn("Toggle Active",()=>edit(v.code,x=>({...x,active:!x.active}),"Updated.")),btn("Reset Usage",()=>edit(v.code,x=>({...x,usedCount:0,usedBy:[]}),"Usage reset.")),btn("Delete",()=>{picks.delete(v.code);vchange(vouchers().filter(x=>x.code!==v.code),"Deleted.")})));
     }));
 }
-function lock(){unlocked=false;drafts={};picks.clear();find="";$("admin").hidden=true;$("aTabs").replaceChildren();$("aBody").replaceChildren();$("out").value="";$("out").hidden=true;paintOrders()}
+function lock(){unlocked=false;drafts={};picks.clear();find="";$("admin").hidden=true;$("aTabs").replaceChildren();$("aBody").replaceChildren();$("out").value="";$("out").hidden=true}
 
 if(!TSB){
 $("group").href=GROUP_URL;
@@ -710,12 +691,12 @@ $("login").onsubmit=async e=>{
   let ok=false;
   try{ok=await isOwner($("email").value,$("pass").value)}catch{}
   $("unlock").disabled=false;$("pass").value="";
-  if(ok){fails=0;unlocked=true;$("dlg").close();fill();paintOrders();$("status").textContent="";$("admin").hidden=false;$("admin").scrollIntoView();return}
+  if(ok){fails=0;unlocked=true;$("dlg").close();fill();$("status").textContent="";$("admin").hidden=false;$("admin").scrollIntoView();return}
   if(++fails>=5){fails=0;lockedUntil=Date.now()+30000;$("msg").textContent="Invalid credentials. Wait 30 seconds."}
   else $("msg").textContent="Invalid credentials.";
 };
 // Orders and customer usernames are never published: the file is public.
-const liveConfig=()=>({[CK]:catalog(),[RK]:Number(states.store.rate),[VK]:vouchers().map(v=>({...v,usedBy:[]})),[PK]:pay});
+const liveConfig=()=>({[CK]:catalog(),[RK]:Number(states.store.rate),[VK]:vouchers().map(v=>({...v,usedBy:[]}))});
 $("export").onclick=async()=>{
   if(!unlocked)return;
   $("out").value=JSON.stringify(liveConfig(),null,2);$("out").hidden=false;
@@ -739,7 +720,7 @@ $("reset").onclick=()=>{
 $("lock").onclick=lock;
 render();
 
-const PAGES=["home","robux","fruits","perms","tsb","rivals","contact","orders"];
+const PAGES=["home","robux","fruits","perms","tsb","rivals","contact"];
 let current=null,leaving=null;
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease="cubic-bezier(0.22, 1, 0.36, 1)";
@@ -849,7 +830,7 @@ const needName=()=>{$("sheetMsg").textContent="Please enter your Roblox username
 $("sheetLink").onclick=()=>{if(!$("sheetLink").getAttribute("href"))needName()};
 const DISCORD="https://discord.gg/UHR3TrQKy",swipes=[];
 let toastTimer;
-const topHost=()=>$("rcptDlg").open?$("rcptDlg"):$("sheet").open?$("sheet"):document.body;
+const topHost=()=>$("sheet").open?$("sheet"):document.body;
 function toast(text,manual){
   $("toast")?.remove();clearTimeout(toastTimer);
   const t=el("div",{id:"toast",role:"status"},text,el("a",{href:DISCORD,target:"_blank",rel:"noopener noreferrer",textContent:"Open Discord"}));
@@ -881,14 +862,6 @@ function send(where,channel){
   refreshStore();
   let url=src();if(!url)return need();
   if(url!==before){toast("Your total changed. Check it, then swipe again.");return false}
-  const bkash=method==="bkash"&&pay.show;
-  let receipt=null;
-  if(bkash){
-    if(where==="dock"){openSheet();return false}
-    receipt=makeReceipt(where,channel==="wa"?"WhatsApp":"Discord");
-    if(!receipt)return false;
-    url=wa(receiptText(receipt));
-  }
   if(channel==="wa")window.open(url,"_blank","noopener,noreferrer");
   else{
     const text=decodeURIComponent(url.split("?text=")[1]);
@@ -897,7 +870,6 @@ function send(where,channel){
   }
   if(where==="robux")redeem(Math.round(Number($("num").value)*states.store.rate*100)/100,$("user").value);
   else redeemPicked();
-  if(receipt){paintOrders();showReceipt(receipt)}
   return true;
 }
 function makeSwipes(where){
@@ -947,138 +919,28 @@ function redeemPicked(){
   const P=active();if(!P)return;
   redeem(Math.round(P.chosen().reduce((t,g)=>t+g.p,0)*100)/100,$(P.c.user).value);
 }
-const OK="bloxmart_orders_v1",PK="bloxmart_payment_v1";
-const PAYDEF={show:true,number:"01795776621",note:"Send Money only. Do not use Payment or Cash Out."};
-let pay={...PAYDEF,...((lget(OWNED)?lget(PK):PUBLISHED?.[PK])||{})},method="chat",sender="",trx="";
-const payBoxes=[],STATUSES=["Declined","Processing","Delivered"],PENDING="Payment Done - Pending Verification";
-const OLD={Verified:"Processing",Completed:"Delivered",Rejected:"Declined","Pending Verification":PENDING};
-const stamp=d=>({dateStr:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),year:String(d.getFullYear()),timeStr:d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),isoTimestamp:d.toISOString()});
-// Receipts saved by the previous version are converted when read.
-let orders=()=>{const x=lget(OK);return Array.isArray(x)?x.map(o=>o.orderId?o:{orderId:o.id,items:[],details:o.base,senderNumber:o.sender,trxId:o.trx,paymentMethod:"bKash Student Account - "+pay.number,robloxUsername:"",status:OLD[o.status]||o.status,...stamp(new Date(o.time))}):[]};
-function mountPay(before,where){
-  const chat=btn("Chat Only",()=>{method="chat";paintPay()}),bk=btn("bKash (Student Account)",()=>{method="bkash";paintPay()});
-  const number=el("span"),note=el("p",{className:"note"});
-  const s=inp({type:"tel",inputMode:"numeric",maxLength:11,placeholder:"01XXXXXXXXX",autocomplete:"off"}),t=inp({maxLength:12,placeholder:"TrxID",autocomplete:"off"});
-  s.oninput=()=>{sender=s.value=s.value.replace(/\D/g,"");paintPay()};
-  t.oninput=()=>{trx=t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,"");paintPay()};
-  const copy=btn("Copy",()=>copyOrder(pay.number).then(()=>{copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy",1500)},()=>{copy.textContent="Press and hold the number"}));
-  const box=el("div",{className:"bk"},el("b",{textContent:"bKash Student Account (Send Money Only)"}),el("div",{className:"num"},number,copy),note,field("Your bKash Number (Sender)",s),field("Transaction ID (TrxID)",t),el("button",{type:"button",className:"paid",textContent:"Payment Done",onclick:()=>paymentDone(where)}));
-  const wrap=el("div",{className:"pay"},el("div",{className:"opts"},chat,bk),box);
-  before.before(wrap);payBoxes.push({wrap,chat,bk,box,number,note,s,t});
-}
-function paintPay(){
-  if(!pay.show)method="chat";
-  for(const b of payBoxes){
-    b.wrap.hidden=!pay.show;b.box.hidden=method!=="bkash";
-    b.chat.setAttribute("aria-pressed",method==="chat");b.bk.setAttribute("aria-pressed",method==="bkash");
-    b.number.textContent=pay.show?pay.number:"";b.note.textContent=pay.note;b.s.value=sender;b.t.value=trx;
-  }
-}
-const bdt=n=>n==null?"-":"৳"+n.toLocaleString("en-US")+" BDT";
-const shortStatus=o=>o.status===PENDING?"Pending Verification":o.status;
-const payName=o=>pay.show?o.paymentMethod:"bKash Student Account";
-function rows(o){
-  return[["Order ID",o.orderId],["Status",shortStatus(o)],["Date",o.dateStr],["Year",o.year],["Time",o.timeStr],["Roblox Username",o.robloxUsername||"Not given"],null,
-    ...o.items.map(i=>[i.name,bdt(i.price)]),null,["Subtotal",bdt(o.subtotal)],["Voucher Discount"+(o.voucherCode?` (${o.voucherCode})`:""),o.discount?"-"+bdt(o.discount):bdt(o.discount)],["Final Total",bdt(o.finalTotalBdt)],null,
-    ["Payment",payName(o)],["Sender Number",o.senderNumber],["TrxID",o.trxId]];
-}
-const receiptText=o=>["BloxMartBD Order Receipt",...rows(o).map(r=>r?`${r[0]}: ${r[1]}`:"----------"),...(o.details?[o.details]:[])].join("\n");
-function slip(o){
-  return el("div",{className:"slip"},el("h3",{textContent:"BloxMartBD"}),el("hr"),...rows(o).map(r=>!r?el("hr"):el("div",{className:"ln"+(r[0]==="Final Total"?" sum":"")},el("span",{textContent:r[0]}),r[0]==="Status"?el("b",{className:"st "+o.status,textContent:r[1]}):el("b",{textContent:r[1]}))),...(o.details?[el("p",{textContent:o.details})]:[]));
-}
-const copyReceipt=(o,msg)=>{const text=receiptText(o);copyOrder(text).then(()=>toast(msg),()=>toast("Copy the receipt below.",text))};
-// Checks the sender and TrxID, then saves one receipt. Returns it, or null when blocked.
-function makeReceipt(where,channel){
-  const fail=m=>{toast("⚠ "+m);return null};
-  sender=sender.trim();trx=trx.trim().toUpperCase();
-  if(!sender||!trx)return fail("Enter your bKash sender number and TrxID.");
-  if(!/^01[3-9]\d{8}$/.test(sender))return fail("Enter a valid Bangladeshi number, like 01XXXXXXXXX.");
-  if(!/^[A-Z0-9]{8,12}$/.test(trx))return fail("TrxID must be 8 to 12 letters and numbers.");
-  let items,user,page;
-  if(where==="robux"){const n=Number($("num").value);items=[{name:n+" Robux",price:r2(n*states.store.rate)}];user=$("user").value;page="Robux Shop"}
-  else{const P=active();items=P.chosen().map(g=>({name:g.name,price:g.p}));user=$(P.c.user).value;page=document.querySelector('#nav a[aria-current="page"]').textContent}
-  const subtotal=r2(items.reduce((t,i)=>t+i.price,0)),d=deal(subtotal,user);
-  const sig=JSON.stringify([items,d.final,user]),list=localOrders(),old=list.find(o=>String(o.trxId).toUpperCase()===trx);
-  if(old)return old.sig===sig&&old.senderNumber===sender?old:fail("This TrxID was already used for order "+old.orderId+". Send a new payment and enter its TrxID.");
-  if(FB&&taken.has(trx))return fail("This TrxID was already used. Enter the TrxID of a new payment.");
-  const now=new Date(),day=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
-  let id;do id=`BM-${day}-${String(Math.floor(Math.random()*10000)).padStart(4,"0")}`;while(list.some(o=>o.orderId===id));
-  const o={orderId:id,items,subtotal,discount:d.off,voucherCode:d.ok?applied:"",finalTotalBdt:d.final,paymentMethod:"bKash Student Account - "+pay.number,senderNumber:sender,trxId:trx,robloxUsername:user,...stamp(now),status:PENDING,channel,page,sig};
-  return lset(OK,[o,...list])?o:fail("This browser blocked saving the receipt. Choose Chat Only or allow storage.");
-}
-function showReceipt(o){
-  $("rcptBody").replaceChildren(slip(o));
-  const close=()=>$("rcptDlg").close();
-  $("rcptBar").replaceChildren(
-    btn("Copy Receipt",()=>copyReceipt(o,"Receipt copied.")),
-    btn("Send on WhatsApp",()=>window.open(wa(receiptText(o)),"_blank","noopener,noreferrer")),
-    btn("Copy for Discord",()=>copyReceipt(o,"Order copied! Paste in Discord")),
-    btn("Open Orders Page",()=>{close();if($("sheet").open)$("sheet").close();location.hash="orders"}),
-    btn("Close",()=>{const list=localOrders();if(!list.some(x=>x.orderId===o.orderId||x.trxId===o.trxId))lset(OK,[o,...list]);saveAndSyncStore();close()}));
-  if(!$("rcptDlg").open)$("rcptDlg").showModal();
-}
-function paymentDone(where){
-  const src=()=>where==="robux"?$("order").getAttribute("href"):active()&&$(active().c.go).getAttribute("href");
-  const before=src();
-  if(!before){where==="robux"?toast("Enter a Robux amount from 50 to 10,000."):needName();return}
-  refreshStore();
-  if(src()!==before)return toast("Your total changed. Check it, then try again.");
-  const o=makeReceipt(where,"Payment Done");
-  if(!o)return;
-  where==="robux"?redeem(o.subtotal,o.robloxUsername):redeemPicked();
-  paintOrders();showReceipt(o);
-}
-function paintOrders(){
-  const q=$("oq").value.trim().toLowerCase(),all=orders();
-  const list=all.filter(o=>receiptText(o).toLowerCase().includes(q));
-  $("oclear").hidden=!all.length;
-  $("olist").replaceChildren(...(list.length?list.map(o=>el("div",{},slip(o),btn("Copy Receipt",()=>copyReceipt(o,"Receipt copied.")))):[el("p",{textContent:q?"No receipt matches your search.":"No bKash orders yet. Choose bKash at checkout to save a receipt."})]));
-}
-function ordersTab(body){
-  const set=(id,status)=>{if(FB&&token)return cloudOrder(id,status);lset(OK,status?orders().map(o=>o.orderId===id?{...o,status}:o):orders().filter(o=>o.orderId!==id));say(saved(saveAndSyncStore()));paintOrders();fill()};
-  const list=orders();
-  body.append(...(list.length?list.map(o=>el("div",{className:"vitem"},slip(o),el("div",{className:"abar"},...STATUSES.map(x=>{const b=btn(x,()=>set(o.orderId,x));b.setAttribute("aria-pressed",o.status===x);return b}),btn("Delete",e=>{const b=e.currentTarget;b.textContent==="Delete"?b.textContent="Tap again to delete":set(o.orderId)})))):[el("p",{textContent:"No orders saved in this browser."})]));
-}
-$("oclear").onclick=()=>{
-  const b=$("oclear");
-  if(b.textContent==="Clear All"){b.textContent="Tap again to delete all receipts";setTimeout(()=>b.textContent="Clear All",4000);return}
-  b.textContent="Clear All";lset(OK,[]);saveAndSyncStore();paintOrders();if(unlocked)fill();
-};
-function payTab(body){
-  const show=inp({type:"checkbox",checked:pay.show}),number=inp({type:"tel",maxLength:11,value:pay.number}),note=inp({maxLength:160,value:pay.note});
-  const commit=()=>{lset(OWNED,true);say(saved(saveAndSyncStore()))};
-  show.onchange=()=>{pay.show=show.checked;commit()};
-  body.append(el("label",{},show," Show bKash on Storefront"),field("bKash number",number),field("Student Account note",note),btn("Save Page Changes",()=>{
-    if(!/^01\d{9}$/.test(number.value))return say("Enter an 11-digit number starting with 01.");
-    pay.number=number.value;pay.note=note.value.trim();commit();
-  }));
-}
-$("oq").oninput=paintOrders;
-mountPay(document.querySelector("#page-robux .swipes"),"robux");mountPay($("sheetSwipes"),"sheet");
 // Count the use only after the link has opened with its discounted message.
 for(const id of["order","dockGo","sheetLink"])$(id).addEventListener("click",()=>{
   if(!$(id).getAttribute("href"))return;
   setTimeout(()=>{if(id!=="order")redeemPicked();else redeem(Math.round(Number($("num").value)*states.store.rate*100)/100,$("user").value)},300);
 });
-window.addEventListener("storage",e=>{if([CK,RK,VK,PK,OK,null].includes(e.key)){pay={...pay,...lget(PK)};loadSaved();refreshStore()}});
+window.addEventListener("storage",e=>{if([CK,RK,VK,null].includes(e.key)){loadSaved();refreshStore()}});
 window.addEventListener("hashchange",view);
 window.addEventListener("resize",placePill);
 new ResizeObserver(placePill).observe($("nav"));
 document.fonts.ready.then(placePill);
 // ===== Firebase live sync (Realtime Database REST API) =====
 const FB=/^https:\/\//.test(FIREBASE_URL)&&!!FIREBASE_API_KEY;
-let token="",refresh="",streams=[],taken=new Set(),pulling;
-const localOrders=orders;orders=()=>remote||localOrders();
+let token="",refresh="",streams=[],pulling;
 async function db(path,method="GET",body){
   const r=await fetch(FIREBASE_URL.replace(/\/+$/,"")+"/"+path+".json"+(token?"?auth="+token:""),{method,cache:"no-store",body:body===undefined?undefined:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status);
   return r.json();
 }
 const list=x=>Object.values(x||{}).filter(Boolean);
-const shared=()=>({catalog:catalog(),robuxRate:Number(states.store.rate),payment:{bkashEnabled:!!pay.show,number:pay.number,note:pay.note},vouchers:vouchers().map(v=>({...v,usedBy:[]}))});
 async function push(){
   const vs=vouchers(),map=f=>Object.fromEntries(vs.map(v=>[v.code,f(v)]));
-  try{await db("","PATCH",{store:shared(),voucherMax:map(v=>v.maxUses),voucherUses:map(v=>v.usedCount)});say("Saved live for all visitors.")}
+  try{await db("","PATCH",{"store/catalog":catalog(),"store/robuxRate":Number(states.store.rate),"store/vouchers":vs.map(v=>({...v,usedBy:[]})),"store/payment":null,voucherMax:map(v=>v.maxUses),voucherUses:map(v=>v.usedCount)});say("Saved live for all visitors.")}
   catch{say("NOT saved online. Lock, sign in again and retry.")}
 }
 async function pull(){
@@ -1086,45 +948,19 @@ async function pull(){
     const[s,uses]=await Promise.all([db("store"),db("voucherUses")]);
     if(!s)return false;
     load(s.catalog,s.robuxRate);
-    if(s.payment){const{bkashEnabled,...p}=s.payment;pay={...PAYDEF,...p,show:!!bkashEnabled};lset(PK,pay)}
     const old=vouchers();
     vsave(list(s.vouchers).map(v=>({expiresAt:null,...v,usedBy:old.find(o=>o.code===v.code)?.usedBy||[],usedCount:uses?.[v.code]||0})));
     lset(CK,catalog());lset(RK,states.store.rate);
-    if(token){remote=list(await db("orders")).map(o=>({items:[],...o})).sort((a,b)=>String(b.isoTimestamp).localeCompare(a.isoTimestamp))}
     refreshStore();return true;
   }catch{return null}
 }
 const later=()=>{clearTimeout(pulling);pulling=setTimeout(pull,250)};
 function listen(){
   streams.forEach(x=>x.close());
-  streams=["store","voucherUses",...(token?["orders"]:[])].map(p=>{
+  streams=["store","voucherUses"].map(p=>{
     const x=new EventSource(FIREBASE_URL.replace(/\/+$/,"")+"/"+p+".json"+(token?"?auth="+token:""));
     x.addEventListener("put",later);x.addEventListener("patch",later);return x;
   });
-}
-const mark=(id,fields)=>lset(OK,localOrders().map(o=>o.orderId===id?{...o,...fields}:o));
-// Send receipts that have not reached the database yet.
-async function flush(){
-  for(const o of localOrders().filter(o=>o.cloud===false)){
-    try{await db("trx/"+o.trxId,"PUT",o.orderId)}
-    catch(e){if(e.message==="401"){mark(o.orderId,{cloud:"rejected"});toast("⚠ This TrxID was already used. Contact us on WhatsApp.")}continue}
-    try{const{cloud,sig,...data}=o;await db("orders/"+o.orderId,"PUT",data);await db("orderStatus/"+o.orderId,"PUT",o.status);mark(o.orderId,{cloud:true})}
-    catch{toast("⚠ Order not saved online. Send us your receipt on WhatsApp.")}
-  }
-}
-async function statuses(){
-  if(token)return;
-  for(const o of localOrders().filter(o=>o.cloud===true)){
-    try{const s=await db("orderStatus/"+o.orderId);if(s!==o.status){mark(o.orderId,{status:s||"Declined"});paintOrders()}}catch{}
-  }
-}
-async function cloudOrder(id,status){
-  try{
-    if(status){await db("orders/"+id+"/status","PUT",status);await db("orderStatus/"+id,"PUT",status);remote=remote.map(o=>o.orderId===id?{...o,status}:o)}
-    else{await db("orders/"+id,"DELETE");await db("orderStatus/"+id,"DELETE");remote=remote.filter(o=>o.orderId!==id)}
-    say("Order updated live.");
-  }catch{say("Order NOT updated. Lock and sign in again.")}
-  paintOrders();fill();
 }
 if(FB){
   const api=async(url,body)=>{const r=await fetch(url+"?key="+FIREBASE_API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
@@ -1133,17 +969,17 @@ if(FB){
     try{
       const r=await api("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",{email:$("email").value.trim().toLowerCase(),password:$("pass").value,returnSecureToken:true});
       token=r.idToken;refresh=r.refreshToken;
-      await db("orders","GET"); // only the owner account may read this
+      await db("voucherMax"); // only the owner account may read this
       const found=await pull();
       if(found===null)throw new Error("offline");
       unlocked=true;$("dlg").close();$("admin").hidden=false;
       if(!found){await push();await pull()} // first run only: /store is empty
-      fill();paintOrders();listen();$("admin").scrollIntoView();
+      fill();listen();$("admin").scrollIntoView();
     }catch{token="";$("msg").textContent="Sign-in failed. Check your email, password and database rules."}
     $("pass").value="";$("unlock").disabled=false;
   };
   setInterval(async()=>{if(!refresh)return;try{token=(await api("https://securetoken.googleapis.com/v1/token",{grant_type:"refresh_token",refresh_token:refresh})).id_token;listen()}catch{}},3000000);
-  $("lock").addEventListener("click",()=>{token=refresh="";remote=null;listen();paintOrders()});
+  $("lock").addEventListener("click",()=>{token=refresh="";listen()});
   const save0=saveAndSyncStore;
   saveAndSyncStore=()=>{const ok=save0();if(unlocked&&token)push();return ok};
   const redeem0=redeem;
@@ -1152,19 +988,8 @@ if(FB){
     redeem0(subtotal,user);
     if(code&&n()>before){const bump=async()=>db("voucherUses/"+code,"PUT",((await db("voucherUses/"+code))||0)+1);bump().catch(bump).catch(()=>{})}
   };
-  const receipt0=makeReceipt;
-  makeReceipt=(where,channel)=>{
-    const had=new Set(localOrders().map(o=>o.orderId)),o=receipt0(where,channel);
-    if(o&&!had.has(o.orderId)){mark(o.orderId,{cloud:false});flush()}
-    return o;
-  };
-  document.addEventListener("input",async e=>{
-    if(!e.target.closest(".bk")||e.target.placeholder!=="TrxID")return;
-    const t=e.target.value.toUpperCase();
-    if(/^[A-Z0-9]{8,12}$/.test(t))try{if(await db("trx/"+t))taken.add(t)}catch{}
-  });
-  pull().then(()=>{listen();flush();statuses()});
-  setInterval(()=>{pull();flush();statuses()},20000); // backup if live updates drop
+  pull().then(listen);
+  setInterval(pull,20000); // backup if live updates drop
 }
 
 view();
@@ -1174,7 +999,7 @@ if(lget(CK)===null)lset(CK,catalog());
 if(lget(RK)===null)lset(RK,states.store.rate);
 if(lget(VK)===null)lset(VK,vouchers());
 refreshStore();
-paintPay();paintOrders();
+
 </script>
 </body>
 </html>
