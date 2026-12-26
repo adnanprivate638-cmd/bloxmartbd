@@ -259,7 +259,7 @@ main{padding-top:30px}
 <section class="box wide" id="admin" hidden><h2>Owner Access</h2>
 <div id="aTabs" role="group" aria-label="Owner sections"></div><div id="aBody"></div>
 <p class="note" id="status" aria-live="polite"></p>
-<button class="btn" id="export" type="button">Copy Updated Code Config</button><button class="btn" id="reset" type="button">Reset Catalog to Default</button><button class="btn" id="lock" type="button">Lock / Exit Owner Mode</button>
+<button class="btn" id="export" type="button">Copy Config JSON</button><button class="btn" id="publish" type="button">Download Updated index.html (Publish Live)</button><button class="btn" id="reset" type="button">Reset Catalog to Default</button><button class="btn" id="lock" type="button">Lock / Exit Owner Mode</button>
 <textarea id="out" rows="6" readonly hidden aria-label="Exported config"></textarea></section>
 </main>
 <dialog id="rcptDlg" aria-labelledby="rcptTitle"><h2 id="rcptTitle">BloxMartBD Order Receipt</h2><div id="rcptBody"></div><div class="abar" id="rcptBar"></div></dialog>
@@ -275,9 +275,14 @@ main{padding-top:30px}
 <p class="note center" id="sheetMsg" role="alert"></p>
 <p class="center"><a id="sheetLink" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Or tap here to send on WhatsApp</a></p></dialog>
 <script>
+const SOURCE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 // Prices published to all visitors. In Owner Mode tap "Copy Updated Code Config",
 // replace the line below with what you copied, and commit this file.
 const PUBLISHED = null;
+// PASTE YOUR FIREBASE SETTINGS HERE (Project settings). The web API key is safe to be public.
+const FIREBASE_URL="";     // https://YOUR-PROJECT-default-rtdb.firebaseio.com
+const FIREBASE_API_KEY=""; // Web API Key
+let remote=null;
 
 // The Strongest Battlegrounds gamepasses. price is in BDT: edit it here to change it for everyone.
 const tsbGamepasses = [
@@ -709,12 +714,22 @@ $("login").onsubmit=async e=>{
   if(++fails>=5){fails=0;lockedUntil=Date.now()+30000;$("msg").textContent="Invalid credentials. Wait 30 seconds."}
   else $("msg").textContent="Invalid credentials.";
 };
+// Orders and customer usernames are never published: the file is public.
+const liveConfig=()=>({[CK]:catalog(),[RK]:Number(states.store.rate),[VK]:vouchers().map(v=>({...v,usedBy:[]})),[PK]:pay});
 $("export").onclick=async()=>{
   if(!unlocked)return;
-  $("out").value="const PUBLISHED = "+JSON.stringify({[CK]:lget(CK)||catalog(),[RK]:lget(RK)??states.store.rate,[VK]:vouchers(),[PK]:pay})+";";
-  $("out").hidden=false;
-  try{await navigator.clipboard.writeText($("out").value);say("Copied saved data. Replace the 'const PUBLISHED = null;' line with it.")}
+  $("out").value=JSON.stringify(liveConfig(),null,2);$("out").hidden=false;
+  try{await copyOrder($("out").value);say("Config JSON copied.")}
   catch{say("Select the text below and copy it.")}
+};
+$("publish").onclick=()=>{
+  if(!unlocked)return;
+  const json=JSON.stringify(liveConfig()).replace(/</g,"\\u003c"),line=/^const PUBLISHED = .*;$/m;
+  if(!line.test(SOURCE))return say("Could not find the PUBLISHED line. Nothing was downloaded.");
+  const url=URL.createObjectURL(new Blob([SOURCE.replace(line,()=>"const PUBLISHED = "+json+";")],{type:"text/html"}));
+  const a=el("a",{href:url,download:"index.html"});document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  say("Downloaded. Upload it to GitHub as index.html, replacing the old one.");
 };
 $("reset").onclick=()=>{
   if(!unlocked)return;
@@ -939,7 +954,7 @@ const payBoxes=[],STATUSES=["Declined","Processing","Delivered"],PENDING="Paymen
 const OLD={Verified:"Processing",Completed:"Delivered",Rejected:"Declined","Pending Verification":PENDING};
 const stamp=d=>({dateStr:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),year:String(d.getFullYear()),timeStr:d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),isoTimestamp:d.toISOString()});
 // Receipts saved by the previous version are converted when read.
-const orders=()=>{const x=lget(OK);return Array.isArray(x)?x.map(o=>o.orderId?o:{orderId:o.id,items:[],details:o.base,senderNumber:o.sender,trxId:o.trx,paymentMethod:"bKash Student Account - "+pay.number,robloxUsername:"",status:OLD[o.status]||o.status,...stamp(new Date(o.time))}):[]};
+let orders=()=>{const x=lget(OK);return Array.isArray(x)?x.map(o=>o.orderId?o:{orderId:o.id,items:[],details:o.base,senderNumber:o.sender,trxId:o.trx,paymentMethod:"bKash Student Account - "+pay.number,robloxUsername:"",status:OLD[o.status]||o.status,...stamp(new Date(o.time))}):[]};
 function mountPay(before,where){
   const chat=btn("Chat Only",()=>{method="chat";paintPay()}),bk=btn("bKash (Student Account)",()=>{method="bkash";paintPay()});
   const number=el("span"),note=el("p",{className:"note"});
@@ -983,8 +998,9 @@ function makeReceipt(where,channel){
   if(where==="robux"){const n=Number($("num").value);items=[{name:n+" Robux",price:r2(n*states.store.rate)}];user=$("user").value;page="Robux Shop"}
   else{const P=active();items=P.chosen().map(g=>({name:g.name,price:g.p}));user=$(P.c.user).value;page=document.querySelector('#nav a[aria-current="page"]').textContent}
   const subtotal=r2(items.reduce((t,i)=>t+i.price,0)),d=deal(subtotal,user);
-  const sig=JSON.stringify([items,d.final,user]),list=orders(),old=list.find(o=>String(o.trxId).toUpperCase()===trx);
+  const sig=JSON.stringify([items,d.final,user]),list=localOrders(),old=list.find(o=>String(o.trxId).toUpperCase()===trx);
   if(old)return old.sig===sig&&old.senderNumber===sender?old:fail("This TrxID was already used for order "+old.orderId+". Send a new payment and enter its TrxID.");
+  if(FB&&taken.has(trx))return fail("This TrxID was already used. Enter the TrxID of a new payment.");
   const now=new Date(),day=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
   let id;do id=`BM-${day}-${String(Math.floor(Math.random()*10000)).padStart(4,"0")}`;while(list.some(o=>o.orderId===id));
   const o={orderId:id,items,subtotal,discount:d.off,voucherCode:d.ok?applied:"",finalTotalBdt:d.final,paymentMethod:"bKash Student Account - "+pay.number,senderNumber:sender,trxId:trx,robloxUsername:user,...stamp(now),status:PENDING,channel,page,sig};
@@ -998,7 +1014,7 @@ function showReceipt(o){
     btn("Send on WhatsApp",()=>window.open(wa(receiptText(o)),"_blank","noopener,noreferrer")),
     btn("Copy for Discord",()=>copyReceipt(o,"Order copied! Paste in Discord")),
     btn("Open Orders Page",()=>{close();if($("sheet").open)$("sheet").close();location.hash="orders"}),
-    btn("Close",()=>{const list=orders();if(!list.some(x=>x.orderId===o.orderId))lset(OK,[o,...list]);saveAndSyncStore();close()}));
+    btn("Close",()=>{const list=localOrders();if(!list.some(x=>x.orderId===o.orderId||x.trxId===o.trxId))lset(OK,[o,...list]);saveAndSyncStore();close()}));
   if(!$("rcptDlg").open)$("rcptDlg").showModal();
 }
 function paymentDone(where){
@@ -1019,7 +1035,7 @@ function paintOrders(){
   $("olist").replaceChildren(...(list.length?list.map(o=>el("div",{},slip(o),btn("Copy Receipt",()=>copyReceipt(o,"Receipt copied.")))):[el("p",{textContent:q?"No receipt matches your search.":"No bKash orders yet. Choose bKash at checkout to save a receipt."})]));
 }
 function ordersTab(body){
-  const set=(id,status)=>{lset(OK,status?orders().map(o=>o.orderId===id?{...o,status}:o):orders().filter(o=>o.orderId!==id));say(saved(saveAndSyncStore()));paintOrders();fill()};
+  const set=(id,status)=>{if(FB&&token)return cloudOrder(id,status);lset(OK,status?orders().map(o=>o.orderId===id?{...o,status}:o):orders().filter(o=>o.orderId!==id));say(saved(saveAndSyncStore()));paintOrders();fill()};
   const list=orders();
   body.append(...(list.length?list.map(o=>el("div",{className:"vitem"},slip(o),el("div",{className:"abar"},...STATUSES.map(x=>{const b=btn(x,()=>set(o.orderId,x));b.setAttribute("aria-pressed",o.status===x);return b}),btn("Delete",e=>{const b=e.currentTarget;b.textContent==="Delete"?b.textContent="Tap again to delete":set(o.orderId)})))):[el("p",{textContent:"No orders saved in this browser."})]));
 }
@@ -1049,6 +1065,108 @@ window.addEventListener("hashchange",view);
 window.addEventListener("resize",placePill);
 new ResizeObserver(placePill).observe($("nav"));
 document.fonts.ready.then(placePill);
+// ===== Firebase live sync (Realtime Database REST API) =====
+const FB=/^https:\/\//.test(FIREBASE_URL)&&!!FIREBASE_API_KEY;
+let token="",refresh="",streams=[],taken=new Set(),pulling;
+const localOrders=orders;orders=()=>remote||localOrders();
+async function db(path,method="GET",body){
+  const r=await fetch(FIREBASE_URL.replace(/\/+$/,"")+"/"+path+".json"+(token?"?auth="+token:""),{method,cache:"no-store",body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+const list=x=>Object.values(x||{}).filter(Boolean);
+const shared=()=>({catalog:catalog(),robuxRate:Number(states.store.rate),payment:{bkashEnabled:!!pay.show,number:pay.number,note:pay.note},vouchers:vouchers().map(v=>({...v,usedBy:[]}))});
+async function push(){
+  const vs=vouchers(),map=f=>Object.fromEntries(vs.map(v=>[v.code,f(v)]));
+  try{await db("","PATCH",{store:shared(),voucherMax:map(v=>v.maxUses),voucherUses:map(v=>v.usedCount)});say("Saved live for all visitors.")}
+  catch{say("NOT saved online. Lock, sign in again and retry.")}
+}
+async function pull(){
+  try{
+    const[s,uses]=await Promise.all([db("store"),db("voucherUses")]);
+    if(!s)return false;
+    load(s.catalog,s.robuxRate);
+    if(s.payment){const{bkashEnabled,...p}=s.payment;pay={...PAYDEF,...p,show:!!bkashEnabled};lset(PK,pay)}
+    const old=vouchers();
+    vsave(list(s.vouchers).map(v=>({expiresAt:null,...v,usedBy:old.find(o=>o.code===v.code)?.usedBy||[],usedCount:uses?.[v.code]||0})));
+    lset(CK,catalog());lset(RK,states.store.rate);
+    if(token){remote=list(await db("orders")).map(o=>({items:[],...o})).sort((a,b)=>String(b.isoTimestamp).localeCompare(a.isoTimestamp))}
+    refreshStore();return true;
+  }catch{return null}
+}
+const later=()=>{clearTimeout(pulling);pulling=setTimeout(pull,250)};
+function listen(){
+  streams.forEach(x=>x.close());
+  streams=["store","voucherUses",...(token?["orders"]:[])].map(p=>{
+    const x=new EventSource(FIREBASE_URL.replace(/\/+$/,"")+"/"+p+".json"+(token?"?auth="+token:""));
+    x.addEventListener("put",later);x.addEventListener("patch",later);return x;
+  });
+}
+const mark=(id,fields)=>lset(OK,localOrders().map(o=>o.orderId===id?{...o,...fields}:o));
+// Send receipts that have not reached the database yet.
+async function flush(){
+  for(const o of localOrders().filter(o=>o.cloud===false)){
+    try{await db("trx/"+o.trxId,"PUT",o.orderId)}
+    catch(e){if(e.message==="401"){mark(o.orderId,{cloud:"rejected"});toast("⚠ This TrxID was already used. Contact us on WhatsApp.")}continue}
+    try{const{cloud,sig,...data}=o;await db("orders/"+o.orderId,"PUT",data);await db("orderStatus/"+o.orderId,"PUT",o.status);mark(o.orderId,{cloud:true})}
+    catch{toast("⚠ Order not saved online. Send us your receipt on WhatsApp.")}
+  }
+}
+async function statuses(){
+  if(token)return;
+  for(const o of localOrders().filter(o=>o.cloud===true)){
+    try{const s=await db("orderStatus/"+o.orderId);if(s!==o.status){mark(o.orderId,{status:s||"Declined"});paintOrders()}}catch{}
+  }
+}
+async function cloudOrder(id,status){
+  try{
+    if(status){await db("orders/"+id+"/status","PUT",status);await db("orderStatus/"+id,"PUT",status);remote=remote.map(o=>o.orderId===id?{...o,status}:o)}
+    else{await db("orders/"+id,"DELETE");await db("orderStatus/"+id,"DELETE");remote=remote.filter(o=>o.orderId!==id)}
+    say("Order updated live.");
+  }catch{say("Order NOT updated. Lock and sign in again.")}
+  paintOrders();fill();
+}
+if(FB){
+  const api=async(url,body)=>{const r=await fetch(url+"?key="+FIREBASE_API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
+  $("login").onsubmit=async e=>{
+    e.preventDefault();$("unlock").disabled=true;
+    try{
+      const r=await api("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",{email:$("email").value.trim().toLowerCase(),password:$("pass").value,returnSecureToken:true});
+      token=r.idToken;refresh=r.refreshToken;
+      await db("orders","GET"); // only the owner account may read this
+      const found=await pull();
+      if(found===null)throw new Error("offline");
+      unlocked=true;$("dlg").close();$("admin").hidden=false;
+      if(!found){await push();await pull()} // first run only: /store is empty
+      fill();paintOrders();listen();$("admin").scrollIntoView();
+    }catch{token="";$("msg").textContent="Sign-in failed. Check your email, password and database rules."}
+    $("pass").value="";$("unlock").disabled=false;
+  };
+  setInterval(async()=>{if(!refresh)return;try{token=(await api("https://securetoken.googleapis.com/v1/token",{grant_type:"refresh_token",refresh_token:refresh})).id_token;listen()}catch{}},3000000);
+  $("lock").addEventListener("click",()=>{token=refresh="";remote=null;listen();paintOrders()});
+  const save0=saveAndSyncStore;
+  saveAndSyncStore=()=>{const ok=save0();if(unlocked&&token)push();return ok};
+  const redeem0=redeem;
+  redeem=(subtotal,user)=>{
+    const code=applied,n=()=>vouchers().find(v=>v.code===code)?.usedCount,before=n();
+    redeem0(subtotal,user);
+    if(code&&n()>before){const bump=async()=>db("voucherUses/"+code,"PUT",((await db("voucherUses/"+code))||0)+1);bump().catch(bump).catch(()=>{})}
+  };
+  const receipt0=makeReceipt;
+  makeReceipt=(where,channel)=>{
+    const had=new Set(localOrders().map(o=>o.orderId)),o=receipt0(where,channel);
+    if(o&&!had.has(o.orderId)){mark(o.orderId,{cloud:false});flush()}
+    return o;
+  };
+  document.addEventListener("input",async e=>{
+    if(!e.target.closest(".bk")||e.target.placeholder!=="TrxID")return;
+    const t=e.target.value.toUpperCase();
+    if(/^[A-Z0-9]{8,12}$/.test(t))try{if(await db("trx/"+t))taken.add(t)}catch{}
+  });
+  pull().then(()=>{listen();flush();statuses()});
+  setInterval(()=>{pull();flush();statuses()},20000); // backup if live updates drop
+}
+
 view();
 // Seed storage on a brand-new browser only — never clobber an existing saved
 // catalog/rate/vouchers with the in-memory (possibly hardcoded-default) state.

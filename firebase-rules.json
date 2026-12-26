@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "store": {
+      ".read": true,
+      ".write": "auth.uid === 'PASTE_OWNER_UID'"
+    },
+    "voucherMax": {
+      ".write": "auth.uid === 'PASTE_OWNER_UID'"
+    },
+    "voucherUses": {
+      ".read": true,
+      ".write": "auth.uid === 'PASTE_OWNER_UID'",
+      "$code": {
+        ".write": "root.child('voucherMax/'+$code).exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && newData.val() <= root.child('voucherMax/'+$code).val()"
+      }
+    },
+    "orders": {
+      ".read": "auth.uid === 'PASTE_OWNER_UID'",
+      ".write": "auth.uid === 'PASTE_OWNER_UID'",
+      "$id": {
+        ".write": "!data.exists() && newData.hasChildren(['orderId','trxId']) && newData.child('status').val() === 'Payment Done - Pending Verification'"
+      }
+    },
+    "orderStatus": {
+      ".write": "auth.uid === 'PASTE_OWNER_UID'",
+      "$id": {
+        ".read": true,
+        ".write": "!data.exists() && newData.val() === 'Payment Done - Pending Verification'"
+      }
+    },
+    "trx": {
+      ".write": "auth.uid === 'PASTE_OWNER_UID'",
+      "$t": {
+        ".read": true,
+        ".write": "newData.isString() && (!data.exists() || data.val() === newData.val())"
+      }
+    }
+  }
+}
