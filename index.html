@@ -214,10 +214,23 @@ main{padding-top:30px}
 .cta.dcl{background:#5865f2;color:#fff}
 @media(max-height:900px){#dockBody{max-height:62vh;overflow-y:auto}}
 .qwrap{display:flex;flex-direction:column}.qwrap>.tile{flex:1}#sheetList li{flex-wrap:wrap}#sheetList li>span{flex:1 1 calc(100% - 50px)}#sheetList li>button{order:-1;margin-left:auto;order:0}#sheetList li>.qrow{margin:0 auto 0 0}#sheetList .qrow b{color:var(--ink)}.qrow{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}.qrow[hidden]{display:none}#efFields[hidden],#gcFields[hidden],#ridFields[hidden],#keyFields[hidden],#sheet label[hidden]{display:none}
+#menuBtn,#menuClose{width:44px;height:44px;flex-shrink:0;border:1px solid #27e0ff66;border-radius:12px;background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+header #menuBtn{order:3}
+@media(max-width:699px){header #menuBtn{order:1;margin-left:auto}}
+#menuDlg{position:fixed;inset:0 0 0 auto;margin:0;width:min(300px,85vw);height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-left:1px solid #27e0ff55;border-radius:0;background:#05122a;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#menuDlg::backdrop{background:#000a}
+#menuDlg[open]{animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#menuDlg[open]{animation:none}}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 8px}
+#menuDlg #nav{top:auto;left:auto;right:auto;background:none;border:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:visible;width:auto;gap:8px;padding:6px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+#menuDlg #nav a,#menuDlg #nav button{flex:0 0 auto;min-height:46px;padding:0 16px;font-size:15px;white-space:normal;justify-content:flex-start;border:1px solid #27e0ff33;border-radius:12px}
+#menuDlg #nav a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+#menuDlg #navpill{display:none}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#giftcard" data-page="giftcard">Roblox Gift Card</a><a href="#robuxIdPass" data-page="robuxIdPass">Robux Via ID Pass</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#efootball" data-page="efootball">eFootball</a><a href="#minecraft" data-page="minecraft">Minecraft</a><a href="#gtaV" data-page="gtaV">GTA V</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></header>
+<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden>The Strongest Battlegrounds</h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><button id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="dialog">☰</button><dialog id="menuDlg" aria-label="Menu"><div class="mhead"><b>Menu</b><button id="menuClose" type="button" aria-label="Close menu">×</button></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#giftcard" data-page="giftcard">Roblox Gift Card</a><a href="#robuxIdPass" data-page="robuxIdPass">Robux Via ID Pass</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#tsb" data-page="tsb">The Strongest Battlegrounds</a><a href="#rivals" data-page="rivals">Rivals</a><a href="#efootball" data-page="efootball">eFootball</a><a href="#minecraft" data-page="minecraft">Minecraft</a><a href="#gtaV" data-page="gtaV">GTA V</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></dialog></header>
 <main>
 <div class="view" id="page-home"><div class="hero"><p class="eyebrow">INFO INSIGHT</p><h1><span>BloxMart</span><span>BD</span></h1><p class="sub">Welcome to BloxMartBD: Robux, Blox Fruits and gamepasses in Bangladesh</p></div><section class="box"><h2>Why shop with us</h2><div class="grid"><div class="tile"><b>⚡ Instant Payout</b><small>Group transfer within 5 mins for eligible members. New members must be in the group for 14 days before Roblox allows a payout.</small></div><div class="tile"><b>💰 Flat Rate</b><small>1 Robux = <span class="rate">1</span> BDT</small></div><div class="tile"><b>🔒 Your Login Stays Yours</b><small>No password needed for Roblox orders</small></div><div class="tile"><b>💬 WhatsApp <span class="nowrap">8801794993422</span></b><small>Fast Bangladeshi Support</small></div></div><a class="cta join" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section><div class="quick"><a href="#robux">Robux Shop →</a><a href="#fruits">Blox Fruits Pre-Order →</a><a href="#tsb">The Strongest Battlegrounds →</a></div></div>
 <div class="view" id="page-robux" hidden><section class="box" id="robux"><h2>ROBLOX / ROBUX SHOP - Instant Group Payout</h2>
@@ -735,6 +748,10 @@ const openLogin=()=>{
   if(!$("dlg").open)$("dlg").showModal();
 };
 $("owner").onclick=openLogin;
+const menu=$("menuDlg");
+$("menuBtn").onclick=()=>menu.showModal();
+// Close on ×, on any menu item, or on a tap on the dimmed area. Capture runs first, so the sign-in box opens on top.
+menu.addEventListener("click",e=>{if(e.target===menu||e.target.closest("a,#owner,#menuClose"))menu.close()},true);
 document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.code==="KeyE"){e.preventDefault();openLogin()}});
 $("cancel").onclick=()=>$("dlg").close();
 $("login").onsubmit=async e=>{
