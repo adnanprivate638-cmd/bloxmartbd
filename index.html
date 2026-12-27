@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BloxMartBD by Info Insight</title>
+<meta name="claude:search" content="BloxMartBD storefront with Robux, Blox Fruits pre-orders, gift cards and eFootball coins, priced in BDT with WhatsApp ordering. Dark ocean cards with cyan and gold accents.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#05122a;--card:#0c2b3f;--ink:#eefaff;--mute:#a7c4d6;--cyan:#27e0ff;--gold:#ffc94a;--wa:#25d366;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#27e0ff12 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#27e0ff12 1px,transparent 1px) 0 0/44px 44px,var(--sea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--sea);z-index:10}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--cyan)}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:9;background:#05122af5;border-bottom:1px solid #27e0ff40;padding:10px 16px;display:flex;align-items:center;gap:16px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sea);padding:8px 16px 16px;flex-direction:column;gap:12px;border-bottom:2px solid var(--gold)}
+nav.open{display:flex}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.pill{order:2;margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--cyan);border-radius:99px;padding:4px 8px 4px 14px;min-width:0;flex:0 1 270px}
+.pill input{background:none;border:0;color:var(--ink);font:inherit;width:100%;min-width:0}
+.pill input::placeholder{color:var(--ink)}
+.pill button{background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer}
+.hero{text-align:center;padding:40px 12px}
+.eyebrow{letter-spacing:.5em;color:var(--mute);font-size:13px;font-weight:800}
+h1{font:400 clamp(70px,19vw,170px)/.9 "Lilita One",Impact,sans-serif;margin:8px 0 18px}
+h1 span{display:block;background:linear-gradient(#e8fdff,var(--cyan) 55%,#0877c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span+span{background-image:linear-gradient(#fff4c2,var(--gold) 55%,#e07a14)}
+.hero i{font-style:normal;font-size:28px}
+.sub{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:8px 18px;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:14px;color:var(--cyan);font-weight:800;font-size:14px}
+main{max-width:1060px;margin:auto;padding:0 14px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.box{background:var(--card);border:1px solid #27e0ff66;border-radius:24px;padding:20px;box-shadow:0 0 24px #27e0ff1f;min-width:0}
+.wide{grid-column:1/-1}
+h2{font:400 24px/1.2 "Lilita One",Impact,sans-serif;color:var(--gold);margin-bottom:12px}
+.info{border:1px solid #27e0ff55;border-radius:14px;padding:10px 14px;background:#05122a99}
+.note{color:var(--mute);font-size:14px;margin:10px 0}
+.total{font:400 clamp(48px,13vw,72px)/1.2 "Lilita One",Impact,sans-serif;color:var(--cyan);text-align:center;margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+label input{display:block;width:100%;margin-top:4px;background:var(--sea);color:var(--ink);font:inherit;border:1px solid #27e0ff66;border-radius:12px;padding:10px 12px}
+.cta{display:block;text-align:center;margin-top:16px;background:var(--wa);color:#032611;font-weight:800;border-radius:99px;padding:14px;text-decoration:none}
+.cta[aria-disabled=true]{opacity:.45;pointer-events:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{font:600 14px Figtree,sans-serif;color:var(--ink);background:none;border:1px solid var(--cyan);border-radius:99px;padding:6px 13px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--cyan);color:var(--sea)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+#list{max-height:400px;overflow-y:auto;padding:12px 6px;scroll-padding-top:12px;grid-auto-rows:max-content;align-content:start}
+#list .tile{height:100%;line-height:1.45}
+.tile{background:var(--sea);border:2px solid #27e0ff33;border-radius:16px;padding:12px;color:var(--ink);font:inherit;text-align:left}
+button.tile{cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 14px #ffc94a80}
+.tile small{display:block;color:var(--mute)}
+.tile b{display:block}
+.price{color:var(--gold);font-weight:800}
+[hidden]{display:none!important}
+#admin .row{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:center;margin-top:6px}
+#admin input,dialog input,textarea{background:var(--sea);color:var(--ink);border:1px solid #27e0ff66;border-radius:10px;padding:8px;font:inherit;min-width:0;width:100%}
+#admin input[type=checkbox]{width:auto}
+.btn{font:800 14px Figtree,sans-serif;background:none;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:8px 14px;margin:10px 6px 0 0;cursor:pointer}
+dialog{margin:auto;width:min(92vw,400px);background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:20px;overflow-wrap:anywhere}
+.tile:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;padding:28px 14px;color:var(--mute);font-size:14px}
+@media(min-width:760px){nav,nav.open{display:flex;position:static;flex-direction:row;padding:0;border:0;gap:22px}#menu{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.center{text-align:center}
+.two{grid-template-columns:1fr 1fr}
+.join{background:var(--gold);color:#2b1c00}
+#owner{opacity:.6}
+
+img{max-width:100%}
+body{overflow-wrap:break-word}
+.hero{background:linear-gradient(#05122ab3,#05122ae6)}
+.logo{height:36px;width:auto;max-width:96px;object-fit:contain}
+.art{display:block;width:100%;height:72px;object-fit:contain;margin-bottom:6px}
+.tabs button,.btn,nav a,#menu{min-height:44px}
+nav a{display:flex;align-items:center}
+#list{max-height:min(560px,70vh)}
+@media(max-width:400px){main{padding:0 10px}.box{padding:16px}#list{grid-template-columns:1fr 1fr}#admin .row{grid-template-columns:1fr 84px auto}}
+@media(min-width:1280px){main{max-width:1200px}}
+h1.page{font-size:clamp(36px,8vw,76px);color:var(--gold);line-height:1.1}
+[hidden]{display:none!important}
+.views{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px 20px}
+.views a{border:1px solid var(--gold);border-radius:99px;padding:11px 18px;color:var(--gold);text-decoration:none;font-weight:800}
+.views a[aria-current=page]{background:var(--gold);color:#2b1c00}
+#storeView,#tsbView{display:grid;gap:18px;grid-column:1/-1;grid-template-columns:inherit;min-width:0}
+header{flex-wrap:wrap;gap:8px}
+.brand{font:400 26px "Lilita One",Impact,sans-serif;color:var(--gold);text-decoration:none}
+#nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;width:100%;order:3;gap:6px;padding:0;border:0;background:none}
+#nav a,#nav button{display:flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid #27e0ff66;border-radius:99px;font:600 14px Figtree,sans-serif;color:var(--ink);background:none;text-decoration:none;cursor:pointer}
+#nav a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+main{display:block;max-width:920px;padding-top:18px}
+.view>*,#admin{margin-bottom:18px}
+.quick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.quick a{display:block;padding:22px;border:1px solid var(--cyan);border-radius:20px;background:var(--card);font-weight:800;text-decoration:none;text-align:center}
+.nowrap{white-space:nowrap}
+main{max-width:1060px}
+.hero{padding-top:52px}
+.hero h1{font-size:clamp(52px,15vw,150px);line-height:1.12;padding-top:.04em}
+.hero h1 span{padding:.06em 0}
+.picks{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.picks .tile{display:flex;flex-direction:column;padding:18px}
+.picks .price{margin-bottom:12px}
+.picks .cta{width:100%;margin-top:auto;border-radius:10px;padding:10px 14px;white-space:nowrap;font-size:15px}
+#page-home .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));grid-auto-rows:1fr;gap:16px}
+#page-home .tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 16px}
+#page-home .tile b{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;min-height:48px}
+#page-home .join{max-width:360px;margin:20px auto 0}
+@media(min-width:520px) and (max-width:999px){#page-home .grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){#page-home .grid{grid-template-columns:repeat(4,1fr)}}
+.picks .tile[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 18px #ffc94a99}
+.picks .pick{display:block;margin-top:auto;border:1px solid var(--cyan);border-radius:10px;padding:9px;text-align:center;font-weight:800}
+.picks .tile[aria-pressed=true] .pick{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+.bar{margin-top:18px;border-top:1px solid #27e0ff55;padding-top:14px}
+.bar .cta{white-space:nowrap;border-radius:99px;cursor:pointer}
+.bar-cta{white-space:nowrap;cursor:pointer}
+.pack{max-width:680px;margin-left:auto;margin-right:auto}
+.pack h3{margin:18px 0 10px;color:var(--gold);font-size:15px;letter-spacing:.08em}
+.badge{display:inline-block;border:1px solid var(--cyan);border-radius:99px;padding:3px 16px;color:var(--cyan);font-weight:800}
+.pack .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pack .picks .tile{padding:14px}
+@media(max-width:419px){.pack .picks{grid-template-columns:1fr}}
+.hero h1.page{font-size:clamp(32px,6vw,64px)}
+@media(min-width:700px) and (max-width:999px){#nav{gap:4px}#nav a,#nav button{padding:0 9px;font-size:13px}}
+#nav a,#nav button{white-space:nowrap}
+@media(min-width:700px) and (max-width:999px){#nav a,#nav button{padding:0 7px;font-size:12px}}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;row-gap:10px;padding:14px 20px;overflow:hidden}
+header .brand{white-space:nowrap;flex-shrink:0}
+#pageTitle{flex:1;min-width:0;margin:0;font:800 clamp(18px,2.4vw,28px)/1.3 Figtree,system-ui,sans-serif;color:#fff;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+header #search{order:2;flex:0 0 240px;max-width:240px}
+@media(max-width:820px){header #search{flex:1 0 100%;max-width:100%}}
+#pageTitle{font-size:clamp(18px,2.2vw,26px);color:#cbd5e1}
+header #search{flex:0 0 240px;width:240px;max-width:240px}
+@media(max-width:699px){header #search{flex:1 0 100%;width:100%;max-width:100%}}
+.pack{max-width:none}
+.pack .picks{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:699px){#nav{flex-wrap:nowrap;overflow-x:auto;min-width:0}#nav a,#nav button{flex:0 0 auto}}
+.tile{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
+button.tile:active:not(:disabled){transform:scale(.96)}
+.picks .tile[aria-pressed=true]{animation:pop .32s cubic-bezier(.22,1,.36,1)}
+.picks .pick{transition:background-color .2s,color .2s,border-color .2s}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes up{from{translate:0 120%;opacity:0}}
+#sheet{margin:auto auto 0;width:min(100%,560px);max-width:100%;max-height:88vh;border-radius:24px 24px 0 0;border-bottom:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#sheet[open]{animation:up .35s cubic-bezier(.22,1,.36,1)}
+#sheet::backdrop{background:#020912b3}
+.sheethead{display:flex;justify-content:space-between;align-items:center}
+.sheethead h2{margin:0}
+#sheetClose,#sheetList button{min-width:40px;height:40px;border-radius:50%;border:1px solid #27e0ff66;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+#sheetList{list-style:none;padding:0;max-height:28vh;overflow-y:auto}
+#sheetList li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #27e0ff22}
+#sheetList span{flex:1;min-width:0}
+#sheetList b{white-space:nowrap;color:var(--gold)}
+#track{position:relative;height:60px;margin-top:16px;border-radius:99px;background:#0f5132;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+#hint{font-weight:800;font-size:14px;padding:0 8px 0 56px;white-space:nowrap}
+#thumb{position:absolute;left:4px;top:4px;width:52px;height:52px;border:0;border-radius:50%;background:var(--wa);color:#032611;font-size:24px;font-weight:800;cursor:grab;touch-action:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#track.drag #thumb{transition:none;cursor:grabbing}
+#track.done #thumb{animation:pulse .6s ease-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d366cc}100%{box-shadow:0 0 0 18px #25d36600}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#nav{position:relative}
+#navpill{position:absolute;top:0;left:0;border-radius:99px;background:var(--gold);pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1)}
+#nav a,#nav button{position:relative;z-index:1}
+#nav a{transition:color .32s,border-color .32s}
+#nav a[aria-current=page]{background:transparent;border-color:transparent;color:#2b1c00}
+main{position:relative;overflow-x:clip}
+header #search{min-width:220px}
+.view .bar,#fruitOrder,#picked,#fruitOrder+p{display:none}
+main{padding-top:30px}
+#page-home .hero{padding-top:64px}
+#dock{position:fixed;z-index:8;left:0;right:0;bottom:0;margin:auto;max-width:860px;background:#0c2b3ff7;border:1px solid #ffc94a99;border-bottom:0;border-radius:22px 22px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px #000a;animation:up .35s cubic-bezier(.22,1,.36,1)}
+.dhead{display:flex;gap:8px}
+#fab{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:none;cursor:pointer;border:0;border-radius:99px;padding:11px 16px;background:var(--gold);color:#2b1c00;font:800 14px Figtree,system-ui,sans-serif}
+#dockToggle{width:44px;border-radius:50%;border:1px solid #27e0ff66;background:none;color:var(--ink);cursor:pointer}
+#dock.min #dockBody{display:none}
+#roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:10px 2px 8px}
+#roll button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;text-align:left;border:1px solid #27e0ff55;border-radius:14px;background:var(--sea);color:var(--ink);padding:7px 14px;font:600 13px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .2s}
+#roll button b,#roll button small{display:block}
+#roll button:active{transform:scale(.94)}
+#roll button:disabled{opacity:.45}
+#roll button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#2b1c00;animation:pop .32s cubic-bezier(.22,1,.36,1)}
+.dform{display:flex;flex-wrap:wrap;gap:8px}
+#dockUser{flex:1 1 200px;min-width:0;background:var(--sea);color:var(--ink);font:inherit;border:1px solid #27e0ff66;border-radius:12px;padding:10px 12px}
+#dockGo{flex:1 0 200px;margin:0;padding:11px 18px;white-space:nowrap;cursor:pointer}
+#dockMsg{font-size:13px;color:var(--gold);text-align:center}
+.vbox{flex:1 0 100%;margin-top:10px}
+.vhead{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.vrow{display:flex;gap:8px;margin-top:4px}
+.vrow input{flex:1;min-width:0;background:var(--sea);color:var(--ink);font:inherit;border:1px solid #27e0ff66;border-radius:12px;padding:8px 12px;text-transform:uppercase}
+.vrow input::placeholder{text-transform:none}
+.vbtn{white-space:nowrap;border:1px solid var(--gold);background:none;color:var(--gold);border-radius:99px;padding:8px 16px;font:800 13px Figtree,system-ui,sans-serif;cursor:pointer}
+.vstatus{font-size:13px}.vstatus.ok{color:#5dff9d}.vstatus.bad{color:#ff8a8a}
+.vsums{white-space:pre-line;font-weight:800;font-size:14px}
+#dockBody{max-height:62vh;overflow-y:auto}
+#aTabs,.abar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#aTabs [aria-pressed=true]{background:var(--gold);color:#2b1c00}
+.arow{display:grid;grid-template-columns:2fr 1.4fr 100px auto auto;gap:8px;align-items:center;margin-top:8px}
+.aform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin:8px 0}
+.vitem{border-top:1px solid #27e0ff33;padding:8px 0}
+#admin select{background:var(--sea);color:var(--ink);border:1px solid #27e0ff66;border-radius:10px;padding:8px;font:inherit;min-width:0;width:100%}
+@media(max-width:600px){.arow{grid-template-columns:1fr 1fr}}
+#order,#dockGo,#sheetLink,#sheet p:has(>#sheetLink){display:none!important}
+.swipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;width:100%;margin-top:10px}
+.sw{min-width:0;text-align:center}
+.sw .trk{position:relative;height:56px;border-radius:99px;background:#0f5132;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.sw .trk span{font-weight:800;font-size:14px;padding-left:48px;white-space:nowrap;color:#fff}
+.sw .knob{position:absolute;left:4px;top:4px;width:48px;height:48px;border:0;border-radius:50%;background:var(--wa);color:#032611;font-size:22px;font-weight:800;cursor:grab;touch-action:none;transition:transform .3s}
+.sw .trk.drag .knob{transition:none;cursor:grabbing}
+.sw.dc .trk{background:#2b3170}.sw.dc .knob{background:#5865f2;color:#fff}
+.sw .tap{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:13px;padding:8px;white-space:nowrap;cursor:pointer}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:999;width:max-content;max-width:92vw;background:#5865f2;color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;text-align:center}
+#toast a{color:#fff;display:block}#toast textarea{display:block;width:80vw;max-width:420px;height:130px;margin-top:8px}
+.cta.dcl{background:#5865f2;color:#fff}
+@media(max-height:900px){#dockBody{max-height:62vh;overflow-y:auto}}
+.qwrap{display:flex;flex-direction:column}.qwrap>.tile{flex:1}#sheetList li{flex-wrap:wrap}#sheetList li>span{flex:1 1 calc(100% - 50px)}#sheetList li>button{order:-1;margin-left:auto;order:0}#sheetList li>.qrow{margin:0 auto 0 0}#sheetList .qrow b{color:var(--ink)}.qrow{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}.qrow[hidden]{display:none}#efFields[hidden],#gcFields[hidden],#ridFields[hidden],#keyFields[hidden],#sheet label[hidden]{display:none}
+#menuBtn,#menuClose{width:44px;height:44px;flex-shrink:0;border:1px solid #27e0ff66;border-radius:12px;background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+header #menuBtn{order:3}
+@media(max-width:699px){header #menuBtn{order:1;margin-left:auto}}
+#menuDlg{position:fixed;inset:0 0 0 auto;margin:0;width:min(300px,85vw);height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-left:1px solid #27e0ff55;border-radius:0;background:#05122a;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#menuDlg::backdrop{background:#000a}
+#menuDlg[open]{animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#menuDlg[open]{animation:none}}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 8px}
+#menuDlg #nav{top:auto;left:auto;right:auto;background:none;border:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:visible;width:auto;gap:8px;padding:6px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+#menuDlg #nav a,#menuDlg #nav button{flex:0 0 auto;min-height:46px;padding:0 16px;font-size:15px;white-space:normal;justify-content:flex-start;border:1px solid #27e0ff33;border-radius:12px}
+#menuDlg #nav a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+#menuDlg #navpill{display:none}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#0d3b66,#05122a 70%);background-size:160% 160%;animation:splash 1.6s ease forwards}
+#splash b{font:400 clamp(40px,11vw,84px) "Lilita One",Impact,sans-serif;color:var(--cyan);text-shadow:0 0 30px var(--cyan);animation:glowin .8s ease-out}
+@keyframes splash{50%{background-position:100% 50%}70%{opacity:1;transform:none}to{opacity:0;transform:translateY(-24px);visibility:hidden}}
+@keyframes glowin{from{opacity:0;transform:scale(.85)}}
+#page-home .hero{position:relative;isolation:isolate}
+.glow{position:absolute;z-index:-1;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;left:50%;top:10%;translate:-50%;background:#27e0ff33;filter:blur(70px);animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(60px,40px);background:#ffc94a33}}
+.glass{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:18px}
+#page-home .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#page-home .quick a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);text-decoration:none;font-weight:800;transition:translate .25s,border-color .25s,box-shadow .25s}
+#page-home .quick a:hover,#page-home .quick a:focus-visible{translate:0 -5px;border-color:var(--cyan);box-shadow:0 10px 28px #27e0ff33}
+.quick i{font-style:normal;font-size:34px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.trust small{display:block;color:var(--mute)}
+.reveal.wait{opacity:0;transform:translateY(18px)}
+.reveal{transition:opacity .5s,transform .5s,translate .25s}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><b>BloxMartBD</b></div>
+<header><a class="brand" href="#home">BloxMartBD</a><h1 id="pageTitle" hidden></h1><div class="pill" id="search" hidden><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="Search"></div><button id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="dialog">☰</button><dialog id="menuDlg" aria-label="Menu"><div class="mhead"><b>Menu</b><button id="menuClose" type="button" aria-label="Close menu">×</button></div><nav id="nav" aria-label="Main"><span id="navpill" aria-hidden="true"></span><a href="#home" data-page="home">Home</a><a href="#robux" data-page="robux">Robux Shop</a><a href="#giftcard" data-page="giftcard">Roblox Gift Card</a><a href="#robuxIdPass" data-page="robuxIdPass">Robux Via ID Pass</a><a href="#fruits" data-page="fruits">Blox Fruits Pre-Order</a><a href="#perms" data-page="perms">Blox Fruits Gamepass &amp; Perms</a><a href="#efootball" data-page="efootball">eFootball</a><a href="#gtaV" data-page="gtaV">GTA V</a><a href="#contact" data-page="contact">Contact</a><button id="owner" type="button">Owner Access</button></nav></dialog></header>
+<main>
+<div class="view" id="page-home"><div class="hero"><span class="glow" aria-hidden="true"></span><p class="eyebrow">INFO INSIGHT</p><h1><span>BloxMart</span><span>BD</span></h1><p class="sub">Robux, gift cards and game items in Bangladesh</p></div><div class="quick"><a class="glass reveal" href="#robux"><i aria-hidden="true">💎</i>Robux Shop</a><a class="glass reveal" href="#giftcard"><i aria-hidden="true">🎁</i>Roblox Gift Card</a><a class="glass reveal" href="#robuxIdPass"><i aria-hidden="true">🎫</i>Robux Via ID Pass</a><a class="glass reveal" href="#fruits"><i aria-hidden="true">🍈</i>Blox Fruits Pre-Order</a><a class="glass reveal" href="#perms"><i aria-hidden="true">⚔️</i>Gamepass & Perms</a><a class="glass reveal" href="#efootball"><i aria-hidden="true">⚽</i>eFootball</a><a class="glass reveal" href="#gtaV"><i aria-hidden="true">🚗</i>GTA V</a></div><div class="trust reveal"><div class="glass"><b>🔒 Safe Ordering</b><small>No password needed for Roblox Gamepass &amp; Gift Card orders</small></div><div class="glass"><b>💰 Flat Rate</b><small>1 Robux = <span class="rate">1</span> BDT</small></div><div class="glass"><b>💬 WhatsApp <span class="nowrap">8801794993422</span></b><small>Fast Bangladeshi Support</small></div></div><a class="cta join reveal" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></div>
+<div class="view" id="page-robux" hidden><section class="box" id="robux"><h2>ROBLOX / ROBUX SHOP - Instant Group Payout</h2>
+<p class="info">Join our Roblox group to receive your Robux immediately.</p>
+<a class="cta join" id="group" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a>
+<p class="note">Step 1: Join our Roblox group first. Step 2: Choose your Robux amount and swipe to order on WhatsApp or Discord to receive your group payout.</p>
+<p class="note">New members must be in the group for 14 days before Roblox allows a payout. Join early, and check you're eligible before paying.</p>
+<p class="total" id="total" aria-live="polite"></p>
+<p class="note center">Flat rate: 1 Robux = <span class="rate">1</span> BDT</p>
+<input type="range" id="range" min="50" max="10000" value="1000" aria-label="Robux amount">
+<label><span id="bounds">Robux amount (50 to 10,000)</span><input type="number" id="num" min="50" max="10000" value="1000"></label>
+<label>Roblox username (optional)<input id="user" maxlength="20" autocomplete="off"></label>
+<a class="cta" id="order" target="_blank" rel="noopener noreferrer">Order Directly via WhatsApp</a>
+<div class="badges"><span>Fast Delivery</span><span>Instant Group Payout</span></div></section></div>
+<div class="view" id="page-fruits" hidden><section class="box" id="fruits"><h2>BLOX FRUITS PRE-ORDER - Physical &amp; Virtual</h2>
+<p class="info">Reserve your desired fruits now, ranging from Rocket to Dragon.</p>
+<div class="tabs" id="tabs"></div><div class="grid picks" id="list"></div>
+<p id="none" hidden>No fruit matches. Clear the search or choose All.</p>
+<p class="note" id="picked" aria-live="polite">Tap a fruit to select it.</p>
+<a class="cta" id="fruitOrder" aria-disabled="true" target="_blank" rel="noopener noreferrer">Order Fruit via WhatsApp</a>
+<p class="note center">Check current live pricing before reaching out</p></section></div>
+<div class="view" id="page-perms" hidden><section class="box pack"><div id="gpN-box"><h3>NEW SPIN &amp; BUNDLES</h3><div class="grid picks" id="gpN"></div></div><div id="gpG-box"><h3>GAMEPASS</h3><div class="grid picks" id="gpG"></div></div><div id="gpE-box"><h3>EXP BOOST</h3><div class="grid picks" id="gpE"></div></div><div id="gpP-box"><h3>PERMANENT FRUITS</h3><div class="grid picks" id="gpP"></div></div><p id="noGp" hidden>No item matches your search.</p><div class="bar"><h3>ORDER SUMMARY</h3><p id="gpSel" aria-live="polite"></p><p class="total" id="gpTotal" aria-live="polite"></p><label>Enter Your Roblox Username *<input id="gpUser" maxlength="20" autocomplete="off" required></label><a class="cta" id="gpGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a><p class="note center" id="gpMsg" role="alert"></p></div></section></div>
+<div class="view" id="page-giftcard" hidden><section class="box pack"><h2>Roblox Gift Card</h2><p>Digital codes only, no physical card.</p><div class="grid picks" id="gcList"></div><p id="noGc" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-efootball" hidden><section class="box pack"><h2>eFootball Coins</h2><div class="grid picks" id="efList"></div><p id="noEf" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-robuxIdPass" hidden><section class="box pack"><h2>Robux Via ID Pass</h2><div class="grid picks" id="ridList"></div><p id="no_rid" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-gtaV" hidden><section class="box pack"><h2>GTA V</h2><div class="grid picks" id="gtaList"></div><p id="no_gta" hidden>No item matches your search.</p></section></div>
+<div class="view" id="page-contact" hidden><section class="box"><h2>Contact BloxMartBD</h2><p>WhatsApp: 01794993422</p><p>Discord: discord.gg/UHR3TrQKy</p><p class="note">Fast Bangladeshi Support</p><a class="cta" id="chat" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="cta dcl" href="https://discord.gg/UHR3TrQKy" target="_blank" rel="noopener noreferrer">Join our Discord</a><a class="cta" href="https://www.roblox.com/share/g/134984972" target="_blank" rel="noopener noreferrer">Join Roblox Group</a></section></div>
+<section class="box wide" id="admin" hidden><h2>Owner Access</h2>
+<div id="aTabs" role="group" aria-label="Owner sections"></div><div id="aBody"></div>
+<p class="note" id="status" aria-live="polite"></p>
+<button class="btn" id="lock" type="button">Lock / Exit Owner Mode</button>
+</section>
+</main>
+<dialog id="dlg"><h2>Owner Access</h2><form id="login" autocomplete="off" novalidate><input id="email" type="email" placeholder="Email address" aria-label="Email" autocomplete="off"><input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password"><button class="btn" id="unlock">Sign in</button><button class="btn" type="button" id="cancel">Cancel</button></form><p class="note" id="msg" aria-live="polite"></p></dialog>
+<footer>© BloxMartBD • Info Insight | Bangladesh's Premier Roblox Store<br>Independent shop, not affiliated with Roblox or Blox Fruits.</footer>
+<div id="dock" hidden><div class="dhead"><button id="fab" type="button"></button><button id="dockToggle" type="button" aria-label="Collapse or expand order dock"></button></div>
+<div id="dockBody"><div id="roll" aria-label="Quick pick items"></div><div class="dform"><input id="dockUser" maxlength="20" autocomplete="off" aria-label="Enter Your Roblox Username"><a class="cta" id="dockGo" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Contact WhatsApp</a></div><p id="dockMsg" role="alert"></p></div></div>
+<div hidden><p id="fxSel"></p><input id="fxUser"><p id="fxTotal"></p><a id="fxGo"></a><p id="fxMsg"></p><p id="efSel"></p><p id="efTotal"></p><a id="efGo"></a><p id="efMsg"></p><p id="gcSel"></p><p id="gcTotal"></p><a id="gcGo"></a><p id="gcMsg"></p><p id="ridSel"></p><p id="ridTotal"></p><a id="ridGo"></a><p id="ridMsg"></p><p id="mcSel"></p><p id="mcTotal"></p><a id="mcGo"></a><p id="mcMsg"></p><p id="gtaSel"></p><p id="gtaTotal"></p><a id="gtaGo"></a><p id="gtaMsg"></p></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheethead"><h2 id="sheetTitle">Your Order</h2><button type="button" id="sheetClose" aria-label="Close">×</button></div>
+<ul id="sheetList"></ul><p class="price" id="sheetTotal" aria-live="polite"></p>
+<label><span id="userLabel">Enter Your Roblox Username</span><input id="sheetUser" maxlength="20" autocomplete="off"></label>
+<div id="efFields" hidden><label>Enter Your Konami Email *<input id="efEmail" type="email" maxlength="80" autocomplete="off"></label><label>Enter Password *<input id="efPass" type="password" maxlength="64" autocomplete="off"></label><label>Your Contact WhatsApp/Discord *<input id="efContact" maxlength="40" autocomplete="off"></label></div>
+<div id="gcFields" hidden><h3>Delivery Details</h3><label>Enter whatsapp/ email for Code delivery *<input id="gcContact" maxlength="80" autocomplete="off"></label><p class="note">Digital codes only, no physical card.</p></div>
+<div id="ridFields" hidden><h3>Delivery Details</h3><label>Username *<input id="ridUser" maxlength="40" autocomplete="off" autocapitalize="none"></label><label>Password *<input id="ridPass" type="password" maxlength="100" autocomplete="off"></label><label>WhatsApp/Discord *<input id="ridContact" maxlength="80" autocomplete="off"></label></div>
+<div id="keyFields" hidden><h3>Delivery Details</h3><label>WhatsApp/Email for key delivery *<input id="keyContact" maxlength="80" autocomplete="off"></label></div>
+<div id="sheetSwipes"></div>
+<p class="note center" id="sheetMsg" role="alert"></p>
+<p class="center"><a id="sheetLink" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">Or tap here to send on WhatsApp</a></p></dialog>
+<script>
+const SOURCE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+// Prices published to all visitors. In Owner Mode tap "Copy Updated Code Config",
+// replace the line below with what you copied, and commit this file.
+const PUBLISHED = null;
+// PASTE YOUR FIREBASE SETTINGS HERE (Project settings). The web API key is safe to be public.
+const FIREBASE_URL="";     // https://YOUR-PROJECT-default-rtdb.firebaseio.com
+const FIREBASE_API_KEY=""; // Web API Key
+
+const FRUITS={
+ Common:"Rocket:5,Spin:8,Blade:8,Spring:8,Bomb:8,Smoke:10,Spike:11",
+ Uncommon:"Flame:14,Ice:18,Sand:18,Dark:18,Eagle:20,Diamond:22",
+ Rare:"Light:25,Rubber:24,Ghost:24,Magma:27",
+ Legendary:"Quake:30,Love:30,Creation:31,Spider:32,Sound:34,Phoenix:35,Portal:65,Buddha:65,Blizzard:50,Pain:65,Lightning:75",
+ Mythical:"Shadow:50,Gravity:65,Mammoth:65,Spirit:70,T-Rex:75,Dough:80,Gas:120,Yeti:150,Tiger:150,Magnet:250,Venom:260,Kitsune:465,Dragon (East):2120,Dragon (West):2210"
+};
+const WHATSAPP="8801794993422", GROUP_URL="https://www.roblox.com/share/g/134984972";
+const MIN=50, MAX=10000, $=id=>document.getElementById(id);
+const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const taka=n=>"৳ "+n.toLocaleString("en-US")+" BDT";
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const good=(n,max=1e6)=>typeof n==="number"&&Number.isFinite(n)&&n>0&&n<=max;
+// Blox Fruits gamepass and perm prices in BDT. Only 7987 came from the owner; the rest are placeholders.
+const bfgItems = [
+  { name: "1 Roll", group: "NEW SPIN & BUNDLES", price: 184, stock: true },
+  { name: "3 Roll", group: "NEW SPIN & BUNDLES", price: 478, stock: true },
+  { name: "10 Roll", group: "NEW SPIN & BUNDLES", price: 1428, stock: true },
+  { name: "50 Roll", group: "NEW SPIN & BUNDLES", price: 6690, stock: true },
+  { name: "2026 Ultimate Bundle", group: "NEW SPIN & BUNDLES", price: 7999, stock: true },
+  { name: "Toxic Bundle", group: "NEW SPIN & BUNDLES", price: 4170, stock: true },
+  { name: "Element bundle", group: "NEW SPIN & BUNDLES", price: 2499, stock: true },
+  { name: "Fruit Notifier", group: "GAMEPASS", price: 2400, stock: true },
+  { name: "Dark Blade", group: "GAMEPASS", price: 1050, stock: true },
+  { name: "2X Mastery", group: "GAMEPASS", price: 500, stock: true },
+  { name: "2X Money", group: "GAMEPASS", price: 500, stock: true },
+  { name: "1+ Fruit Storage", group: "GAMEPASS", price: 500, stock: true },
+  { name: "2X Drop Chance", group: "GAMEPASS", price: 399, stock: true },
+  { name: "Faster Boat", group: "GAMEPASS", price: 399, stock: true },
+  { name: "Refund Stats", group: "GAMEPASS", price: 70, stock: true },
+  { name: "1 Hour exp boost", group: "EXP BOOST", price: 100, stock: true },
+  { name: "2 Hour exp boost", group: "EXP BOOST", price: 90, stock: false },
+  { name: "3 Hour exp boost", group: "EXP BOOST", price: 130, stock: false },
+  { name: "6 Hour Exp Boost", group: "EXP BOOST", price: 240, stock: false },
+  { name: "12 Hour Exp Boost", group: "EXP BOOST", price: 735, stock: true },
+  { name: "24 Hour Exp Boost", group: "EXP BOOST", price: 1190, stock: true },
+  { name: "Permanent Dragon", group: "PERMANENT FRUITS", price: 4070, stock: true },
+  { name: "Permanent Control", group: "PERMANENT FRUITS", price: 3140, stock: true },
+  { name: "Permanent Kitsune", group: "PERMANENT FRUITS", price: 3200, stock: true },
+  { name: "Permanent Magnet", group: "PERMANENT FRUITS", price: 3000, stock: true },
+  { name: "Permanent Venom", group: "PERMANENT FRUITS", price: 2100, stock: true },
+  { name: "Permanent Yeti", group: "PERMANENT FRUITS", price: 2500, stock: true },
+  { name: "Permanent Tiger", group: "PERMANENT FRUITS", price: 2500, stock: true },
+  { name: "Permanent Spirit", group: "PERMANENT FRUITS", price: 2100, stock: true },
+  { name: "Permanent Gas", group: "PERMANENT FRUITS", price: 2100, stock: true },
+  { name: "Permanent Shadow", group: "PERMANENT FRUITS", price: 2010, stock: true },
+  { name: "Permanent T-Rex", group: "PERMANENT FRUITS", price: 2000, stock: true },
+  { name: "Permanent Dough", group: "PERMANENT FRUITS", price: 2000, stock: true },
+  { name: "Permanent Mammoth", group: "PERMANENT FRUITS", price: 1950, stock: true },
+  { name: "Permanent Gravity", group: "PERMANENT FRUITS", price: 1900, stock: true },
+  { name: "Permanent Blizzard", group: "PERMANENT FRUITS", price: 1740, stock: true },
+  { name: "Permanent Pain", group: "PERMANENT FRUITS", price: 1705, stock: true },
+  { name: "Permanent Lightning", group: "PERMANENT FRUITS", price: 1800, stock: true },
+  { name: "Permanent Portal", group: "PERMANENT FRUITS", price: 1700, stock: true },
+  { name: "Permanent Sound", group: "PERMANENT FRUITS", price: 1499, stock: true },
+  { name: "Permanent Buddha", group: "PERMANENT FRUITS", price: 1500, stock: true },
+  { name: "Permanent Magma", group: "PERMANENT FRUITS", price: 1010, stock: true },
+  { name: "Permanent Ghost", group: "PERMANENT FRUITS", price: 1005, stock: true },
+  { name: "Permanent Light", group: "PERMANENT FRUITS", price: 1000, stock: true },
+  { name: "Permanent Dark", group: "PERMANENT FRUITS", price: 750, stock: true },
+  { name: "Permanent Ice", group: "PERMANENT FRUITS", price: 780, stock: true },
+  { name: "Permanent Flame", group: "PERMANENT FRUITS", price: 455, stock: true },
+  { name: "Permanent Rocket", group: "PERMANENT FRUITS", price: 46, stock: true }
+];
+let TSB=false,MODE="store";
+const states={bfg:{rate:1,items:bfgItems.map(g=>({name:g.name,group:g.group,p:g.price,stock:g.stock!==false}))},store:{rate:1,items:Object.entries(FRUITS).flatMap(([r,s])=>s.split(",").map(x=>{const[name,p]=x.split(":");return{name,r,p:+p,stock:true}}))}};
+states.efb={rate:1,items:[["100 Coin",165],["300 Coin",445],["500 Coin",689],["1000 Coin",1340],["2000 Coin",2500]].map(([name,p])=>({name,group:"COINS",p,stock:true}))};
+states.gc={rate:1,items:[[275,496],[360,712],[550,885],[1000,1390],[2000,2675],[3000,3955],[4000,5245],[5000,6215]].map(([n,p])=>({name:n+" Giftcard",group:"CARDS",p,stock:true}))};
+const cat=(group,rows)=>({rate:1,items:rows.map(([name,p])=>({name,group,p,stock:true}))});
+states.rid=cat("PACKS",[[500,745],[1000,1300],[1500,1895],[2000,2473],[3000,3746],[4000,4787],[5000,6012]].map(([n,p])=>[n+" Robux",p]));
+states.gta=cat("KEYS",[["GTA V Key (Rockstar Launcher)",2000]]);
+let state=states.store;
+let rarity="All",selected=null,unlocked=false,fails=0,lockedUntil=0;
+
+// Owner check. This runs in the browser, so it only hides the editor: it is not real security.
+const OWNER_EMAIL_HASH="d423c083c64e6add438b80585b674c7665a459ea0c6e0ad4049a62174554e3ba";
+const OWNER_PASS_HASH="6821259b693b6cc5c8bf3656192c9411e8d789dd6f6dadd4994ae6199294fe64";
+const key=()=>TSB?"bdbloxroblox_"+MODE+(MODE==="tsb"?"_v2":"_v1"):"bdbloxroblox_prices_v2";
+async function sha256(t){
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function isOwner(email,password){
+  return await sha256(email.trim().toLowerCase())===OWNER_EMAIL_HASH && await sha256(password)===OWNER_PASS_HASH;
+}
+// Only accept well-formed saved or published values.
+function merge(d){
+  if(good(d?.rate,100))state.rate=Number(d.rate);
+  for(const f of state.items){
+    const x=Array.isArray(d?.items)&&d.items.find(i=>i?.name===f.name);
+    if(x&&good(x.p)){f.p=Number(x.p);f.stock=x.stock!==false}
+  }
+}
+const snapshot=()=>({rate:state.rate,items:state.items.map(f=>({name:f.name,p:f.p,stock:f.stock}))});
+for(const m of["bfg","store"]){
+  MODE=m;TSB=m!=="store";state=states[m];
+}
+const CK="bloxmart_catalog_v2", RK="bloxmart_robux_rate_v2", VK="bloxmart_vouchers_v1", OWNED="bloxmart_owner_edit";
+const CATS={preOrder:["store","Pre-Order",Object.keys(FRUITS)],bfPerms:["bfg","BF Gamepass & Perms",["NEW SPIN & BUNDLES","GAMEPASS","EXP BOOST","PERMANENT FRUITS"]],efootball:["efb","eFootball",["COINS"]],giftcard:["gc","Roblox Gift Card",["CARDS"]],robuxIdPass:["rid","Robux Via ID Pass",["PACKS"]],gtaV:["gta","GTA V",["KEYS"]]};
+const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const idOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||n;
+for(const[m]of Object.values(CATS))for(const g of states[m].items)g.id=idOf(g.name);
+const FRESH={gc:states.gc.items.map(g=>({...g})),rid:states.rid.items.map(g=>({...g}))};
+const toRow=(k,g)=>({id:g.id,name:g.name,cat:k==="preOrder"?g.r:g.group,price:g.p,stock:g.stock});
+const catalog=()=>Object.fromEntries(Object.entries(CATS).map(([k,[m]])=>[k,states[m].items.map(g=>toRow(k,g))]));
+function load(d,rate){
+  if(good(rate,100))states.store.rate=Number(rate);
+  for(const[k,[m,,cats]]of Object.entries(CATS)){
+    if(!Array.isArray(d?.[k]))continue;
+    const old=new Map(states[m].items.map(g=>[g.id,g]));
+    states[m].items=d[k].filter(x=>x&&typeof x.name==="string"&&good(Number(x.price))&&cats.includes(x.cat)).map(x=>{const id=x.id||idOf(x.name);return{...old.get(id),id,name:x.name,p:Number(x.price),stock:x.stock!==false,[k==="preOrder"?"r":"group"]:x.cat}});
+  }
+}
+function loadSaved(){}
+try{localStorage.removeItem("bloxmart_orders_v1");localStorage.removeItem("bloxmart_payment_v1")}catch{}
+const loadPublished=()=>PUBLISHED&&load(PUBLISHED[CK],PUBLISHED[RK]);
+// The owner's browser keeps its own edits; every other visitor gets the published config.
+if(lget(OWNED)){loadPublished();loadSaved()}else{loadSaved();loadPublished()}
+// Browsers that saved the old default price move to the new one.
+for(const g of states.store.items)if(g.name==="Dragon (East)"&&g.p===1690)g.p=2120;
+// One-time price update for browsers that saved the older catalog. Later Owner Access edits are kept.
+const PV="bloxmart_prices_2026_12_26",NEW_PRICES={"Permanent Dragon": 4070, "Permanent Control": 3140, "Permanent Kitsune": 3200, "Permanent Magnet": 3000, "Permanent Yeti": 2500, "Permanent Tiger": 2500, "Permanent Spirit": 2100, "Permanent Gas": 2100, "Permanent Venom": 2100, "Permanent Shadow": 2010, "Permanent Dough": 2000, "Permanent Mammoth": 1950, "Permanent Gravity": 1900, "Permanent Lightning": 1800, "Permanent Portal": 1700, "Permanent Buddha": 1500, "Permanent Light": 1000, "Permanent Magma": 1010, "Permanent Ice": 780, "Permanent T-Rex": 2000, "Fruit Notifier": 2400, "Dark Blade": 1050, "2X Mastery": 500, "2X Money": 500, "1+ Fruit Storage": 500, "2X Drop Chance": 399, "Faster Boat": 399};
+if(!lget(PV)){
+  for(const g of states.bfg.items)if(Object.hasOwn(NEW_PRICES,g.name))g.p=NEW_PRICES[g.name];
+  for(const m in FRESH)states[m].items=FRESH[m].map(g=>({...g}));
+  if(lset(CK,catalog()))lset(PV,true);
+}
+// Browsers that saved the old GTA V price move to the new one.
+for(const g of states.gta.items)if(g.name==="GTA V Key (Rockstar Launcher)"&&g.p===1510)g.p=2000;
+// Images are found by file name in the same folder. Missing ones are simply hidden.
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const missing=new Set();
+const picture=()=>""; // the preview has no image files
+// Use limits are counted per browser, not across buyers. "@device" marks a use on this browser.
+const SEED={code:"ORDERMONTH",type:"per100",value:15,minOrder:100,maxUses:5,usedCount:0,onePerUser:true,usedBy:[],expiresAt:null,active:true};
+let applied="",badCode=false,grace="",notice="",vmem=null;
+const boxes={};
+const vouchers=()=>{const x=lget(VK);return Array.isArray(x)?x:vmem||[]};
+const vsave=x=>{vmem=x;lset(VK,x)};
+{
+  const upgrade=({users,device,...v})=>({...v,usedBy:v.usedBy||[...(users||[]),...(device?["@device"]:[])]});
+  const prior=lget("bloxmart_voucher_v1");
+  let list=(lget(VK)||lget("vouchers"))?.map(upgrade)||[{...SEED,usedCount:prior?.used||0,usedBy:[...(prior?.names||[]),...(prior?.device?["@device"]:[])]}];
+  if(PUBLISHED?.[VK]&&!lget(OWNED))list=PUBLISHED[VK].map(p=>{const o=list.find(v=>v.code===p.code);return{...p,usedCount:Math.max(p.usedCount||0,o?.usedCount||0),usedBy:[...new Set([...(p.usedBy||[]).filter(u=>u!=="@device"),...(o?.usedBy||[])])]}});
+  vsave(list);
+}
+const expired=v=>!!v.expiresAt&&Date.now()>Date.parse(v.expiresAt);
+function checkVoucher(){
+  if(!applied)return;
+  const v=vouchers().find(x=>x.code===applied),why=!v?"deleted":!v.active?"disabled":expired(v)?"expired":"";
+  if(!why)return;
+  notice=`Voucher ${applied} was removed because it was ${why}. Your total has no discount.`;
+  applied="";
+  for(const b of Object.values(boxes))b.input.value="";
+}
+const num=x=>x.toLocaleString("en-US"), r2=x=>Math.round(x*100)/100;
+function deal(subtotal,user){
+  const v=vouchers().find(x=>x.code===applied),u=user.toLowerCase(),again=grace===applied+"|"+subtotal+"|"+u;
+  let off=0,msg=badCode?"Invalid code.":"";
+  if(applied){
+    if(!v)msg="This code no longer exists.";
+    else if(!v.active)msg="This code is not active.";
+    else if(expired(v))msg="This code has expired.";
+    else if(!again&&v.usedCount>=v.maxUses)msg=`Limit reached: all ${v.maxUses} uses are gone.`;
+    else if(v.onePerUser&&!u)msg=MODE==="gta"?"Enter your WhatsApp or email to use this code.":MODE==="gc"?"Enter your WhatsApp or email to use this code.":MODE==="efb"?"Enter your WhatsApp/Discord contact to use this code.":"Enter your Roblox username to use this code.";
+    else if(!again&&v.onePerUser&&(v.usedBy.includes("@device")||v.usedBy.includes(u)))msg="Already used on this browser or username.";
+    else if(subtotal<=0||subtotal<v.minOrder)msg=`Minimum order is ৳ ${num(v.minOrder||1)}.`;
+    else{
+      off=r2(Math.min(subtotal,v.type==="flat"?v.value:v.type==="percent"?subtotal*v.value/100:Math.floor(subtotal/100)*v.value));
+      msg=off?`${v.code} applied: ৳ ${num(off)} off.`:"Spend ৳ 100 or more to get a discount.";
+    }
+  }
+  const final=r2(subtotal-off),ok=off>0;
+  return{off,ok,msg,final,subtotal,lines:ok?[`Voucher Code: ${applied}`,`Subtotal: ৳${num(subtotal)} BDT`,`Discount: -৳${num(off)} BDT`,`Final Total: ৳${num(final)} BDT`]:[]};
+}
+function paintBox(name,d){
+  const b=boxes[name];if(!b)return;
+  const v=vouchers().find(x=>x.code===applied);
+  b.pill.hidden=!applied;b.apply.hidden=!!applied;b.input.readOnly=!!applied;
+  if(applied)b.input.value=applied;
+  b.status.textContent=d.msg||notice;b.status.className="vstatus "+(d.ok?"ok":"bad");
+  b.left.textContent=v?`${Math.max(0,v.maxUses-v.usedCount)}/${v.maxUses} uses left`:"";
+  b.sums.hidden=!d.ok;
+  b.sums.textContent=d.ok?`Subtotal: ${taka(d.subtotal)}\nDiscount (${applied}): -৳ ${num(d.off)} BDT\nFinal Total: ${taka(d.final)}`:"";
+}
+function redeem(subtotal,user){
+  const d=deal(subtotal,user),u=user.toLowerCase(),k=applied+"|"+subtotal+"|"+u;
+  if(!d.ok||grace===k)return;
+  grace=k;
+  vsave(vouchers().map(v=>v.code===applied?{...v,usedCount:v.usedCount+1,usedBy:[...v.usedBy,u,"@device"]}:v));
+  saveAndSyncStore();if(unlocked)fill();
+}
+function update(){
+  const raw=$("num").value,n=Number(raw),ok=/^\d+$/.test(raw)&&n>=MIN&&n<=MAX;
+  const cost=Math.round(n*states.store.rate*100)/100,u=$("user").value;
+  const d=deal(ok?cost:0,u);paintBox("robux",d);
+  $("total").textContent=ok?taka(d.final):"50 to 10,000";
+  $("order").setAttribute("aria-disabled",!ok);
+  if(!ok){$("order").removeAttribute("href");return}
+  $("range").value=n;
+  $("order").href=wa(`Hello BloxMartBD! I want to order ${n} Robux.\nPage: Robux Shop\n Total: ৳${d.final.toLocaleString("en-US")} BDT. (Group Payout: joined group via link)${u?" Roblox username: "+u:""}${d.lines.length?"\n"+d.lines.join("\n"):""}`);
+}
+function select(f){
+  selected=f&&f.stock?f:null;
+  $("fruitOrder").setAttribute("aria-disabled",!selected);
+  if(!selected){$("fruitOrder").removeAttribute("href");$("picked").textContent="Tap a fruit to select it.";return}
+  $("picked").textContent=`Selected: ${f.name} Fruit, ${taka(f.p)}`;
+  $("fruitOrder").href=wa(`Hello BloxMartBD! I want to pre-order ${f.name} (${f.r}). Listed price: ৳${f.p.toLocaleString("en-US")} BDT. Please confirm current live price & availability.`);
+}
+const pickers={};
+const amount=(P,g)=>r2(g.p*P.qty(g.id));
+const sum=(P,list)=>r2(list.reduce((t,g)=>t+amount(P,g),0));
+const label=(P,g)=>`${g.name} x${P.qty(g.id)}`;
+function stepper(P,g,count){
+  const minus=el("button",{type:"button",className:"vbtn",textContent:"-",ariaLabel:"Less "+g.name,onclick:()=>P.step(g.id,-1)});
+  const plus=el("button",{type:"button",className:"vbtn",textContent:"+",ariaLabel:"More "+g.name,onclick:()=>P.step(g.id,1)});
+  const row=el("div",{},minus,count,plus);
+  row.className="qrow";
+  return row;
+}
+function makePicker(c){
+  const items=()=>states[c.mode].items,picked=new Set(items().filter(g=>c.initial?.includes(g.name)).map(g=>g.id)),paints=new Map();
+  const chosen=()=>items().filter(g=>picked.has(g.id)&&g.stock);
+  const qtys=new Map(),qty=id=>qtys.get(id)||1;
+  pickers[c.mode]={c,chosen,items,qty,step:(id,d)=>{qtys.set(id,Math.min(99,Math.max(1,qty(id)+d)));paints.get(id)?.();order()},has:n=>picked.has(n),toggle:n=>{picked.has(n)?picked.delete(n):picked.add(n);paints.get(n)?.();order()}};
+  pickers[c.mode].refresh=order;
+  pickers[c.mode].remove=n=>pickers[c.mode].toggle(n);
+  pickers[c.mode].prune=()=>{const ids=new Set(items().map(g=>g.id));for(const id of picked)if(!ids.has(id))picked.delete(id)};
+  const money=n=>"৳"+n.toLocaleString("en-US")+" BDT";
+  function order(){
+    const list=chosen(),total=sum(pickers[c.mode],list),u=$(c.user).value;
+    $(c.sel).textContent=list.length?"Selected: "+list.map(g=>label(pickers[c.mode],g)).join(", "):"Nothing selected yet.";
+    const d=deal(total,u);
+    $(c.total).textContent=taka(d.final);
+    $(c.msg).textContent="";
+    queueMicrotask(sync);
+    if(!list.length||(c.required&&!u)||c.problem?.()){$(c.go).removeAttribute("href");return}
+    $(c.go).href=wa([c.intro,...list.map(g=>`- ${label(pickers[c.mode],g)}: ${money(amount(pickers[c.mode],g))}`),...(d.ok?d.lines:[`Total: ${money(total)}`]),...(c.details?c.details():u?["Roblox username: "+u]:[])].join("\n"));
+  }
+  const card=g=>{
+    const tag=el("span",{className:"pick"});
+    const b=el("button",{className:"tile",type:"button",disabled:!g.stock},el("b",{textContent:g.name}),el("small",{textContent:g.robux?g.robux+" Robux":g.r||""}),el("span",{className:"price",textContent:taka(g.p)}),tag);
+    const count=el("b"),row=stepper(pickers[c.mode],g,count);
+    const paint=()=>{const on=g.stock&&picked.has(g.id);b.setAttribute("aria-pressed",on);if(row){row.hidden=!on;count.textContent="Qty "+qty(g.id)}tag.textContent=!g.stock?"Unavailable":on?"Selected ✓":"Select"};
+    b.onclick=()=>pickers[c.mode].toggle(g.id);
+    paints.set(g.id,paint);
+    paint();
+    return el("div",{className:"qwrap"},b,row);
+  };
+  $(c.user).oninput=()=>{if(!c.details)$(c.user).value=$(c.user).value.replace(/[^A-Za-z0-9_]/g,"").slice(0,20);order()};
+  const need=()=>{if(!chosen().length)$(c.msg).textContent="Please choose at least one item first.";else if(c.required&&!$(c.user).value)$(c.msg).textContent="Please enter your Roblox username."};
+  $(c.go).onclick=need;
+  $(c.go).onkeydown=e=>{if(e.key==="Enter")need()};
+  return ()=>{
+    const q=$("q").value.slice(0,40).trim().toLowerCase();
+    const found=items().filter(g=>(!c.filter||c.filter(g))&&g.name.toLowerCase().includes(q));
+    for(const[group,id]of c.grids){
+      const list=found.filter(g=>!group||g.group===group);
+      $(id).replaceChildren(...list.map(card));
+      if(group)if($(id+"-box"))$(id+"-box").hidden=!list.length;
+    }
+    $(c.none).hidden=found.length>0;
+    order();
+  };
+}
+const showBfg=makePicker({mode:"bfg",initial:["2026 Ultimate Bundle"],required:true,grids:[["NEW SPIN & BUNDLES","gpN"],["GAMEPASS","gpG"],["EXP BOOST","gpE"],["PERMANENT FRUITS","gpP"]],none:"noGp",sel:"gpSel",user:"gpUser",total:"gpTotal",go:"gpGo",msg:"gpMsg",intro:"Hi BloxMartBD, I want to order Blox Fruits gamepasses and perms:\nPage: Blox Fruits Gamepass & Perms"});
+const showFruits=makePicker({mode:"store",filter:g=>rarity==="All"||g.r===rarity,grids:[[null,"list"]],none:"none",sel:"fxSel",user:"fxUser",total:"fxTotal",go:"fxGo",msg:"fxMsg",intro:"Hi BloxMartBD, I want to pre-order Blox Fruits. Please confirm current live price & availability.\nPage: Blox Fruits Pre-Order"});
+const efValue=id=>$(id).value.trim();
+const efProblem=()=>!/^\S+@\S+\.\S+$/.test(efValue("efEmail"))?["efEmail","Please enter your Konami email."]:!$("efPass").value?["efPass","Please enter your password."]:!efValue("efContact")?["efContact","Please enter your WhatsApp or Discord contact."]:null;
+const showEfb=makePicker({mode:"efb",fields:"efFields",problem:efProblem,details:()=>["Konami Email: "+efValue("efEmail"),"Password: "+$("efPass").value,"Contact WhatsApp/Discord: "+efValue("efContact")],grids:[["COINS","efList"]],none:"noEf",sel:"efSel",user:"efContact",total:"efTotal",go:"efGo",msg:"efMsg",intro:"Hi BloxMartBD, I want to order eFootball coins:\nPage: eFootball"});
+const gcProblem=()=>{const v=efValue("gcContact");return /^\S+@\S+\.\S+$/.test(v)||/^\+?[\d\s-]{10,}$/.test(v)?null:["gcContact","Please enter a WhatsApp number or email for code delivery."]};
+const showGc=makePicker({mode:"gc",fields:"gcFields",problem:gcProblem,details:()=>["Code delivery (WhatsApp/email): "+efValue("gcContact")],grids:[["CARDS","gcList"]],none:"noGc",sel:"gcSel",user:"gcContact",total:"gcTotal",go:"gcGo",msg:"gcMsg",intro:"Hi BloxMartBD, I want to order Roblox Gift Card codes (digital):\nPage: Roblox Gift Card"});
+const ridProblem=()=>!efValue("ridUser")?["ridUser","Please enter your username."]:!$("ridPass").value?["ridPass","Please enter your password."]:!efValue("ridContact")?["ridContact","Please enter your WhatsApp or Discord."]:null;
+const keyProblem=()=>{const v=efValue("keyContact");return /^\S+@\S+\.\S+$/.test(v)||/^\+?[\d\s-]{10,}$/.test(v)?null:["keyContact","Please enter a WhatsApp number or email for key delivery."]};
+const idPicker=(mode,fields,user,problem,details,group,title)=>makePicker({mode,fields,user,problem,details,grids:[[group,mode+"List"]],none:"no_"+mode,sel:mode+"Sel",total:mode+"Total",go:mode+"Go",msg:mode+"Msg",intro:`Hi BloxMartBD, I want to order:\nPage: ${title}`});
+const keyDetails=()=>["Key delivery (WhatsApp/Email): "+efValue("keyContact")];
+const extra={rid:idPicker("rid","ridFields","ridUser",ridProblem,()=>["Username: "+efValue("ridUser"),"Password: "+$("ridPass").value,"WhatsApp/Discord: "+efValue("ridContact")],"PACKS","Robux Via ID Pass"),gta:idPicker("gta","keyFields","keyContact",keyProblem,keyDetails,"KEYS","GTA V")};
+function show(){
+  if(extra[MODE]){extra[MODE]();return}
+  if(MODE==="gc"){showGc();return}
+  if(MODE==="efb"){showEfb();return}
+  if(TSB){showBfg();return}
+  showFruits();
+}
+function render(){
+  if(TSB){show();return}
+  for(const e of document.querySelectorAll(".rate"))e.textContent=state.rate;
+  update();show();
+}
+let tab="preOrder",drafts={},find="",picks=new Set();
+const say=t=>$("status").textContent=t;
+const btn=(t,fn)=>el("button",{type:"button",className:"vbtn",textContent:t,onclick:fn});
+const field=(label,node)=>el("label",{},label,node);
+const inp=(props)=>el("input",props);
+const sel=(opts,value,label)=>{const s=el("select",{ariaLabel:label},...opts.map(o=>el("option",{value:o,textContent:o})));s.value=value;return s};
+function refreshStore(){
+  checkVoucher();
+  for(const P of Object.values(pickers))P.prune();
+  $("roll").dataset.mode="";
+  for(const e of document.querySelectorAll(".rate"))e.textContent=states.store.rate;
+  update();showFruits();showBfg();showEfb();showGc();Object.values(extra).forEach(f=>f());
+  sync();
+}
+function saveAndSyncStore(){
+  const ok=[lset(CK,catalog()),lset(RK,states.store.rate),lset(VK,vouchers())].every(Boolean);
+  refreshStore();
+  return ok;
+}
+const saved=ok=>ok?"Saved. The store is updated.":"Updated on screen, but this browser blocked saving.";
+function vchange(list,msg){vsave(list);lset(OWNED,true);grace="";say(saveAndSyncStore()?msg:saved(false));fill()}
+function fill(){
+  if(!unlocked)return;
+  $("aTabs").replaceChildren();const body=$("aBody");body.replaceChildren();voucherTab(body);
+}
+function voucherTab(body){
+  const code=inp({maxLength:15,placeholder:"e.g. EID10"}),type=el("select",{},el("option",{value:"percent",textContent:"% percentage"}),el("option",{value:"flat",textContent:"Fixed BDT"})),val=inp({type:"number",min:"0.01",step:"0.01"}),min=inp({type:"number",min:"0",placeholder:"Optional"}),max=inp({type:"number",min:"1",value:100}),on=inp({type:"checkbox",checked:true});
+  const create=btn("Create coupon",()=>{
+    const c=code.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,""),value=Number(val.value),minOrder=Number(min.value),maxUses=Number(max.value);
+    if(!c)return say("Enter a code (letters and numbers).");
+    if(vouchers().some(v=>v.code===c))return say("That code already exists.");
+    if(!good(value,type.value==="percent"?100:1e6))return say("Enter a valid value (percent is at most 100).");
+    if(!(minOrder>=0)||!Number.isInteger(maxUses)||maxUses<1)return say("Check the minimum order and max uses.");
+    vchange([{code:c,type:type.value,value,minOrder,maxUses,usedCount:0,onePerUser:true,expiresAt:null,active:on.checked,usedBy:[]},...vouchers()],"Coupon created.");
+  });
+  const edit=(c,f,msg)=>vchange(vouchers().map(v=>v.code===c?f(v):v),msg);
+  body.append(el("h3",{textContent:"Coupons"}),el("div",{className:"aform"},field("Code",code),field("Discount type",type),field("Value",val),field("Minimum order BDT",min),field("Max uses",max),field("Active",on),create),
+    ...vouchers().map(v=>{
+      const what=v.type==="flat"?`৳${v.value} off`:v.type==="percent"?`${v.value}% off`:`৳${v.value} off per ৳100`;
+      return el("div",{className:"vitem"},el("b",{textContent:v.code}),el("div",{className:"note",textContent:`${what} · min ৳${v.minOrder} · used ${v.usedCount}/${v.maxUses} · ${v.active?"Active":"Off"}`}),
+        el("div",{className:"abar"},btn(v.active?"Turn off":"Turn on",()=>edit(v.code,x=>({...x,active:!x.active}),"Updated.")),btn("Delete",()=>vchange(vouchers().filter(x=>x.code!==v.code),"Deleted."))));
+    }));
+}
+function lock(){unlocked=false;drafts={};picks.clear();find="";$("admin").hidden=true;$("aTabs").replaceChildren();$("aBody").replaceChildren();}
+
+if(!TSB){
+$("group").href=GROUP_URL;
+$("range").oninput=()=>{$("num").value=$("range").value;update()};
+$("num").oninput=update;
+$("num").onchange=()=>{const n=Math.round(Number($("num").value)||MIN);$("num").value=Math.min(MAX,Math.max(MIN,n));update()};
+$("user").oninput=()=>{$("user").value=$("user").value.replace(/[^A-Za-z0-9_]/g,"").slice(0,20);update()};
+["All",...Object.keys(FRUITS)].forEach((name,i)=>{
+  const b=el("button",{type:"button",textContent:name});b.setAttribute("aria-pressed",!i);
+  b.onclick=()=>{rarity=name;for(const c of $("tabs").children)c.setAttribute("aria-pressed",c===b);show()};
+  $("tabs").append(b);
+});
+}
+$("chat").href=wa("Hello BloxMartBD! I need help with an order.");
+$("q").oninput=show;
+$("q").onkeydown=e=>{if(e.key==="Enter")$(MODE==="bfg"?"gpN":MODE==="efb"?"efList":MODE==="gc"?"gcList":extra[MODE]?MODE+"List":"fruits").scrollIntoView()};
+
+const openLogin=()=>{
+  if(unlocked){$("admin").scrollIntoView();return}
+  $("login").reset();$("msg").textContent="";
+  if(!$("dlg").open)$("dlg").showModal();
+};
+$("owner").onclick=openLogin;
+const menu=$("menuDlg");
+$("menuBtn").onclick=()=>menu.showModal();
+// Close on ×, on any menu item, or on a tap on the dimmed area. Capture runs first, so the sign-in box opens on top.
+menu.addEventListener("click",e=>{if(e.target===menu||e.target.closest("a,#owner,#menuClose"))menu.close()},true);
+document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.code==="KeyE"){e.preventDefault();openLogin()}});
+$("cancel").onclick=()=>$("dlg").close();
+$("login").onsubmit=async e=>{
+  e.preventDefault();
+  const wait=Math.ceil((lockedUntil-Date.now())/1000);
+  if(wait>0){$("msg").textContent=`Too many attempts. Wait ${wait} seconds.`;return}
+  $("unlock").disabled=true;
+  let ok=false;
+  try{ok=await isOwner($("email").value,$("pass").value)}catch{}
+  $("unlock").disabled=false;$("pass").value="";
+  if(ok){fails=0;unlocked=true;$("dlg").close();fill();$("status").textContent="";$("admin").hidden=false;$("admin").scrollIntoView();return}
+  if(++fails>=5){fails=0;lockedUntil=Date.now()+30000;$("msg").textContent="Invalid credentials. Wait 30 seconds."}
+  else $("msg").textContent="Invalid credentials.";
+};
+$("lock").onclick=lock;
+render();
+
+const PAGES=["home","robux","giftcard","robuxIdPass","fruits","perms","efootball","gtaV","contact"];
+let current=null,leaving=null;
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease="cubic-bezier(0.22, 1, 0.36, 1)";
+function placePill(){
+  const a=document.querySelector('#nav a[aria-current="page"]'),pill=$("navpill");
+  if(!a)return;
+  pill.style.width=a.offsetWidth+"px";pill.style.height=a.offsetHeight+"px";
+  pill.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+}
+function endLeave(){
+  if(!leaving)return;
+  const{el:o,anim}=leaving;leaving=null;anim.cancel();o.hidden=true;o.removeAttribute("style");o.inert=false;
+}
+function view(){
+  const h=location.hash.slice(1),page=PAGES.includes(h)?h:"home";
+  TSB=["perms","efootball","giftcard","robuxIdPass","gtaV"].includes(page);MODE=page==="perms"?"bfg":page==="efootball"?"efb":page==="giftcard"?"gc":page==="robuxIdPass"?"rid":page==="gtaV"?"gta":TSB?page:"store";state=states[MODE];
+  endLeave();
+  const prev=current;current=page;
+  const dir=prev&&prev!==page?Math.sign(PAGES.indexOf(page)-PAGES.indexOf(prev)):0;
+  const old=dir?$("page-"+prev):null;
+  const box=old&&{top:old.getBoundingClientRect().top,left:old.offsetLeft,width:old.offsetWidth};
+  for(const p of PAGES)$("page-"+p).hidden=p!==page;
+  for(const a of document.querySelectorAll("#nav a"))a.setAttribute("aria-current",a.dataset.page===page?"page":"false");
+  $("search").hidden=!(TSB||page==="fruits");
+  $("pageTitle").hidden=page!=="perms";
+  $("pageTitle").textContent=page==="perms"?"Blox Fruits Gamepass & Perms":"";
+  $("q").value="";$("q").placeholder="Search items...";
+  $("status").textContent="";
+  render();if(unlocked)fill();
+  window.scrollTo(0,0);
+  if($("sheet").open)$("sheet").close();
+  placePill();
+  const tab=document.querySelector('#nav a[aria-current="page"]'),nav=$("nav");
+  if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:tab.offsetLeft-(nav.clientWidth-tab.offsetWidth)/2,behavior:calm()?"auto":"smooth"});
+  if(dir&&!calm()){
+    const timing={duration:280,easing:ease};
+    old.hidden=false;old.inert=true;
+    Object.assign(old.style,{position:"absolute",top:box.top-$("page-"+page).parentElement.getBoundingClientRect().top+"px",left:box.left+"px",width:box.width+"px",pointerEvents:"none"});
+    leaving={el:old,anim:old.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-28*dir}px)`}],{...timing,fill:"forwards"})};
+    leaving.anim.onfinish=endLeave;
+    $("page-"+page).animate([{opacity:0,transform:`translateX(${28*dir}px)`},{opacity:1,transform:"none"}],timing);
+    if(!$("pageTitle").hidden)$("pageTitle").animate([{opacity:0,transform:`translateX(${12*dir}px)`},{opacity:1,transform:"none"}],timing);
+  }
+  sync();
+}
+const active=()=>TSB||current==="fruits"?pickers[MODE]:null;
+function paintRoll(P){
+  const roll=$("roll");
+  if(roll.dataset.mode!==MODE){
+    roll.dataset.mode=MODE;
+    roll.replaceChildren(...P.items().map(g=>{
+      const x=el("button",{type:"button"},el("b",{textContent:g.name}),el("small"));
+      x.dataset.id=g.id;x.onclick=()=>P.toggle(g.id);
+      return x;
+    }));
+    roll.scrollLeft=0;
+  }
+  for(const x of roll.children){
+    const g=P.items().find(i=>i.id===x.dataset.id),on=g.stock&&P.has(g.id);
+    x.disabled=!g.stock;x.setAttribute("aria-pressed",on);
+    x.firstChild.textContent=label(P,g);
+    x.lastChild.textContent=`${taka(g.p)} · ${!g.stock?"Sold out":on?"Selected ✓":"Select"}`;
+  }
+}
+function sync(){
+  const P=active(),list=P?P.chosen():[],d=deal(P?sum(P,list):0,P?$(P.c.user).value:""),total=taka(d.final);
+  paintBox("dock",d);paintBox("sheet",d);
+  $("dock").hidden=!P;
+  if(P){
+    paintRoll(P);
+    $("fab").textContent=list.length?`${list.length} selected · ${total} · Swipe to Order →`:`0 selected · ${total}`;
+    if($("dockUser").value!==$(P.c.user).value)$("dockUser").value=$(P.c.user).value;
+    $("dockUser").hidden=!!P.c.details;
+    $("dockUser").placeholder="Enter Your Roblox Username"+(P.c.required?" *":"");
+    const href=$(P.c.go).getAttribute("href");
+    if(href){$("dockGo").setAttribute("href",href);$("dockMsg").textContent=""}else $("dockGo").removeAttribute("href");
+  }
+  if(!$("sheet").open)return;
+  if(!list.length){$("sheet").close();return}
+  $("sheetList").replaceChildren(...list.map(g=>{
+    const x=el("button",{type:"button",textContent:"×",ariaLabel:"Remove "+g.name});x.onclick=()=>P.remove(g.id);
+    return el("li",{},el("span",{textContent:label(P,g)}),stepper(P,g,el("b",{textContent:"Qty "+P.qty(g.id)})),el("b",{textContent:taka(amount(P,g))}),x);
+  }));
+  $("sheetTotal").textContent="Total: "+total;
+  const url=$(P.c.go).getAttribute("href");
+  if(url)$("sheetLink").setAttribute("href",url);else $("sheetLink").removeAttribute("href");
+}
+function openSheet(){
+  const P=active();if(!P||$("sheet").open)return;
+  $("sheetUser").value=$(P.c.user).value;$("userLabel").textContent=P.c.required?"Enter Your Roblox Username *":"Enter Your Roblox Username (optional)";
+  $("sheetMsg").textContent="";for(const id of["efFields","gcFields","ridFields","keyFields"])$(id).hidden=P.c.fields!==id;$("sheetUser").parentElement.hidden=!!P.c.details;reset();$("sheet").showModal();sync();
+}
+let startY=null;
+$("fab").onclick=openSheet;
+$("dockUser").oninput=()=>{const P=active();$(P.c.user).value=$("dockUser").value;$(P.c.user).oninput();$("dockUser").value=$(P.c.user).value;sync()};
+const dockNeed=()=>{const P=active();if($("dockGo").getAttribute("href"))return;if(P.c.details&&P.chosen().length){openSheet();needName();return}$("dockMsg").textContent=P.chosen().length?"Please enter your Roblox username.":"Please choose at least one item first."};
+$("dockGo").onclick=dockNeed;
+$("dockGo").onkeydown=e=>{if(e.key==="Enter")dockNeed()};
+const setMin=m=>{$("dock").classList.toggle("min",m);$("dockToggle").setAttribute("aria-expanded",!m);$("dockToggle").textContent=m?"▲":"▼"};
+$("dockToggle").onclick=()=>setMin(!$("dock").classList.contains("min"));
+setMin(innerWidth<500);
+$("roll").addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();$("roll").scrollLeft+=e.deltaY}},{passive:false});
+new ResizeObserver(()=>document.body.style.paddingBottom=$("dock").offsetHeight?$("dock").offsetHeight+12+"px":"").observe($("dock"));
+$("fab").onpointerdown=e=>{startY=e.clientY;$("fab").setPointerCapture(e.pointerId)};
+$("fab").onpointerup=e=>{if(startY!==null&&startY-e.clientY>20)openSheet();startY=null};
+$("sheetClose").onclick=()=>$("sheet").close();
+$("sheetUser").oninput=()=>{const P=active();$(P.c.user).value=$("sheetUser").value;$(P.c.user).oninput();$("sheetUser").value=$(P.c.user).value;$("sheetMsg").textContent="";sync()};
+const needName=()=>{const P=active();if(P?.c.problem){const bad=P.c.problem();if(bad){$("sheetMsg").textContent=bad[1];$(bad[0]).focus()}return}$("sheetMsg").textContent="Please enter your Roblox username.";$("sheetUser").focus()};
+for(const id of["efEmail","efPass","efContact","gcContact","ridUser","ridPass","ridContact","keyContact"])$(id).oninput=()=>{$("sheetMsg").textContent="";active()?.refresh();sync()};
+$("sheetLink").onclick=()=>{if(!$("sheetLink").getAttribute("href"))needName()};
+const DISCORD="https://discord.gg/UHR3TrQKy",swipes=[];
+let toastTimer;
+const topHost=()=>$("sheet").open?$("sheet"):document.body;
+function toast(text,manual){
+  $("toast")?.remove();clearTimeout(toastTimer);
+  const t=el("div",{id:"toast",role:"status"},text,el("a",{href:DISCORD,target:"_blank",rel:"noopener noreferrer",textContent:"Open Discord"}));
+  if(manual)t.append(el("textarea",{readOnly:true,value:manual,onfocus:e=>e.target.select()}));
+  topHost().append(t);
+  if(!manual)toastTimer=setTimeout(()=>t.remove(),6000);
+}
+function copyOrder(text){
+  const host=topHost(),a=el("textarea",{value:text,readOnly:true});
+  a.style.cssText="position:fixed;opacity:0";host.append(a);a.select();a.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch{}
+  a.remove();
+  if(ok)return Promise.resolve();
+  return navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject();
+}
+// Both channels read the same order link, so items, prices, voucher and total always match.
+function send(where,channel){
+  const src=()=>{
+    if(where==="robux")return $("order").getAttribute("href");
+    const P=active();return P&&$(P.c.go).getAttribute("href");
+  };
+  const need=()=>{
+    if(where==="sheet")needName();
+    else if(where==="dock")dockNeed();
+    else toast("Enter a Robux amount from 50 to 10,000.");
+    return false;
+  };
+  const before=src();if(!before)return need();
+  refreshStore();
+  let url=src();if(!url)return need();
+  if(url!==before){toast("Your total changed. Check it, then swipe again.");return false}
+  if(channel==="wa")window.open(url,"_blank","noopener,noreferrer");
+  else{
+    const text=decodeURIComponent(url.split("?text=")[1]).replace(/^Password: .*$/gm,"Password: (send privately, never in a public channel)");
+    copyOrder(text).then(()=>toast("Order copied! Paste in Discord"),()=>toast("Copy this order, then paste it in Discord.",text));
+    window.open(DISCORD,"_blank","noopener,noreferrer");
+  }
+  if(where==="robux")redeem(Math.round(Number($("num").value)*states.store.rate*100)/100,$("user").value);
+  else redeemPicked();
+  return true;
+}
+function makeSwipes(where){
+  return el("div",{className:"swipes"},...[["wa","WhatsApp"],["dc","Discord"]].map(([ch,name])=>{
+    const text=el("span",{textContent:"Swipe to "+name});
+    const knob=el("button",{type:"button",className:"knob",textContent:"→",ariaLabel:"Send order on "+name});
+    const track=el("div",{className:"trk"},text,knob);
+    let from=null,dx=0;
+    const room=()=>track.clientWidth-knob.offsetWidth-8;
+    const move=x=>{dx=x;knob.style.transform=`translateX(${x}px)`};
+    const reset=()=>{from=null;move(0);track.classList.remove("drag","done");knob.textContent="→";text.textContent="Swipe to "+name};
+    const go=()=>{
+      if(track.classList.contains("done"))return;
+      track.classList.remove("drag");
+      if(!send(where,ch))return reset();
+      track.classList.add("done");move(room());knob.textContent="✓";text.textContent="Opening "+name+"…";
+      setTimeout(reset,1800);
+    };
+    knob.onpointerdown=e=>{if(track.classList.contains("done"))return;from=e.clientX;knob.setPointerCapture(e.pointerId);track.classList.add("drag")};
+    knob.onpointermove=e=>{if(from!==null)move(Math.max(0,Math.min(room(),e.clientX-from)))};
+    knob.onpointerup=()=>{if(from===null)return;from=null;dx>=room()*.75?go():reset()};
+    knob.onpointercancel=reset;
+    knob.onclick=e=>{if(e.detail===0)go()};
+    swipes.push(reset);
+    return el("div",{className:"sw "+ch},track,el("button",{type:"button",className:"tap",textContent:"Tap to send on "+name,onclick:go}));
+  }));
+}
+function reset(){swipes.forEach(f=>f())}
+function mountVoucher(name,before){
+  const input=el("input",{placeholder:"Enter coupon code",maxLength:20,autocomplete:"off",ariaLabel:"Coupon code"});
+  const apply=el("button",{type:"button",className:"vbtn",textContent:"Apply"});
+  const pill=el("button",{type:"button",className:"vbtn",textContent:"Remove ×",hidden:true});
+  const left=el("small"),status=el("p",{role:"status"}),sums=el("p",{className:"vsums",hidden:true});
+  const refresh=()=>{render();sync()};
+  apply.onclick=()=>{const code=input.value.trim().toUpperCase();applied=vouchers().some(v=>v.code===code)?code:"";badCode=!applied;notice="";refresh()};
+  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();apply.onclick()}};
+  input.oninput=()=>{badCode=false;status.textContent=""};
+  pill.onclick=()=>{applied="";notice="";badCode=false;for(const b of Object.values(boxes))b.input.value="";refresh()};
+  boxes[name]={input,apply,pill,left,status,sums};
+  before.before(el("div",{className:"vbox"},el("div",{className:"vhead"},el("span",{textContent:"Have a voucher code?"}),left),el("div",{className:"vrow"},input,apply,pill),status,sums));
+}
+mountVoucher("robux",$("order"));mountVoucher("dock",$("dockGo"));mountVoucher("sheet",$("sheetSwipes"));
+$("order").after(makeSwipes("robux"));
+$("dockGo").after(makeSwipes("dock"));
+$("sheetSwipes").append(makeSwipes("sheet"));
+function redeemPicked(){
+  const P=active();if(!P)return;
+  redeem(sum(P,P.chosen()),$(P.c.user).value);
+}
+// Count the use only after the link has opened with its discounted message.
+for(const id of["order","dockGo","sheetLink"])$(id).addEventListener("click",()=>{
+  if(!$(id).getAttribute("href"))return;
+  setTimeout(()=>{if(id!=="order")redeemPicked();else redeem(Math.round(Number($("num").value)*states.store.rate*100)/100,$("user").value)},300);
+});
+window.addEventListener("storage",e=>{if([CK,RK,VK,null].includes(e.key)){loadSaved();refreshStore()}});
+window.addEventListener("hashchange",view);
+window.addEventListener("resize",placePill);
+new ResizeObserver(placePill).observe($("nav"));
+document.fonts.ready.then(placePill);
+// ===== Firebase live sync (Realtime Database REST API) =====
+const FB=/^https:\/\//.test(FIREBASE_URL)&&!!FIREBASE_API_KEY;
+let token="",refresh="",streams=[],pulling;
+async function db(path,method="GET",body){
+  const r=await fetch(FIREBASE_URL.replace(/\/+$/,"")+"/"+path+".json"+(token?"?auth="+token:""),{method,cache:"no-store",body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+const list=x=>Object.values(x||{}).filter(Boolean);
+async function push(){
+  const vs=vouchers(),map=f=>Object.fromEntries(vs.map(v=>[v.code,f(v)]));
+  try{await db("","PATCH",{"store/vouchers":vs.map(v=>({...v,usedBy:[]})),"store/voucherRev":Date.now(),voucherMax:map(v=>v.maxUses),voucherUses:map(v=>v.usedCount)});say("Saved live for all visitors.")}
+  catch{say("NOT saved online. Lock, sign in again and retry.")}
+}
+async function pull(){
+  try{
+    const[st,uses]=await Promise.all([db("store"),db("voucherUses")]);
+    if(!st?.voucherRev)return false;
+    const old=vouchers();
+    vsave(list(st.vouchers).map(v=>({expiresAt:null,...v,usedBy:old.find(o=>o.code===v.code)?.usedBy||[],usedCount:uses?.[v.code]||0})));
+    refreshStore();return true;
+  }catch{return null}
+}
+function listen(){
+  streams.forEach(x=>x.close());
+  streams=["store","voucherUses"].map(p=>{
+    const x=new EventSource(FIREBASE_URL.replace(/\/+$/,"")+"/"+p+".json"+(token?"?auth="+token:""));
+    x.addEventListener("put",later);x.addEventListener("patch",later);return x;
+  });
+}
+if(FB){
+  const api=async(url,body)=>{const r=await fetch(url+"?key="+FIREBASE_API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
+  $("login").onsubmit=async e=>{
+    e.preventDefault();$("unlock").disabled=true;
+    try{
+      const r=await api("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",{email:$("email").value.trim().toLowerCase(),password:$("pass").value,returnSecureToken:true});
+      token=r.idToken;refresh=r.refreshToken;
+      await db("voucherMax"); // only the owner account may read this
+      const found=await pull();
+      if(found===null)throw new Error("offline");
+      unlocked=true;$("dlg").close();$("admin").hidden=false;
+      if(!found){await push();await pull()} // first run only: /store is empty
+      fill();listen();$("admin").scrollIntoView();
+    }catch{token="";$("msg").textContent="Sign-in failed. Check your email, password and database rules."}
+    $("pass").value="";$("unlock").disabled=false;
+  };
+  setInterval(async()=>{if(!refresh)return;try{token=(await api("https://securetoken.googleapis.com/v1/token",{grant_type:"refresh_token",refresh_token:refresh})).id_token;listen()}catch{}},3000000);
+  $("lock").addEventListener("click",()=>{token=refresh="";listen()});
+  const save0=saveAndSyncStore;
+  saveAndSyncStore=()=>{const ok=save0();if(unlocked&&token)push();return ok};
+  const redeem0=redeem;
+  redeem=(subtotal,user)=>{
+    const code=applied,n=()=>vouchers().find(v=>v.code===code)?.usedCount,before=n();
+    redeem0(subtotal,user);
+    if(code&&n()>before){const bump=async()=>db("voucherUses/"+code,"PUT",((await db("voucherUses/"+code))||0)+1);bump().catch(bump).catch(()=>{})}
+  };
+  pull().then(listen);
+  setInterval(pull,20000); // backup if live updates drop
+}
+
+if(FB)for(const b of Object.values(boxes)){const go=b.apply.onclick;b.apply.onclick=async()=>{await pull();go()}}
+view();
+if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const seen=new IntersectionObserver(all=>all.forEach(x=>{if(x.isIntersecting){x.target.classList.remove("wait");seen.unobserve(x.target)}}));
+  document.querySelectorAll(".reveal").forEach(x=>{x.classList.add("wait");seen.observe(x)});
+}
+// Seed storage on a brand-new browser only — never clobber an existing saved
+// catalog/rate/vouchers with the in-memory (possibly hardcoded-default) state.
+if(lget(CK)===null)lset(CK,catalog());
+if(lget(RK)===null)lset(RK,states.store.rate);
+if(lget(VK)===null)lset(VK,vouchers());
+refreshStore();
+
+</script>
+</body>
+</html>
